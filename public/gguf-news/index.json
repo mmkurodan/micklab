@@ -1,6 +1,20 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "days": [
+    {
+      "date": "2026-11-29",
+      "count": 3,
+      "headlines": [
+        "llama.cpp b12810：Hexagon の HMX 行列積で活性値・重みスケーリングの精度問題を修正し、W8A8+F16 ハイブリッドモードを廃止（#33166）",
+        "llama.cpp b12809：Vulkan の Flash Attention が Inkling 2 Mini の compact bias に対応（#32898）",
+        "llama.cpp b12842：トークナイズ処理を高速化（#33164）"
+      ],
+      "headlines_en": [
+        "llama.cpp b12810: Hexagon HMX fixes activation/weight scaling accuracy and drops the W8A8+F16 hybrid mode (#33166)",
+        "llama.cpp b12809: Vulkan flash attention adds compact bias support for Inkling 2 Mini (#32898)",
+        "llama.cpp b12842: faster tokenization (#33164)"
+      ]
+    },
     {
       "date": "2026-11-28",
       "count": 1,

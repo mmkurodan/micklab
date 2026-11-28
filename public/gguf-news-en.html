@@ -98,6 +98,14 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-11-29">
+      <div class="cat-head"><h2>2026-11-29</h2><span class="count">3 items</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Hexagon</span> <span class="badge">NPU</span> <span class="badge">Snapdragon</span> <span class="badge">バグ修正</span> <h3>llama.cpp b12810: Hexagon HMX fixes activation/weight scaling accuracy and drops the W8A8+F16 hybrid mode (#33166)</h3><p>In the ggml-hexagon backend for Snapdragon Hexagon NPUs, the scaling of activations and weights in the HMX integer matmul and flash-attention kernels had accuracy problems and was fixed. The W8A8+F16 hybrid mode, no longer needed, was removed. A Qualcomm developer is listed as co-author.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12810" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b12810</a></p></div>
+        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Vulkan</span> <span class="badge">Flash Attention</span> <span class="badge">Inkling 2</span> <h3>llama.cpp b12809: Vulkan flash attention adds compact bias support for Inkling 2 Mini (#32898)</h3><p>The Vulkan backend&#x27;s flash-attention shaders (coopmat1/coopmat2, decode and prefill) gained handling for the compact bias used by Inkling 2 Mini. The change also fixes an RDNA regression, batches loads for better coalescing, and adds tests to test-backend-ops.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12809" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b12809</a></p></div>
+        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">トークナイザー</span> <span class="badge">高速化</span> <h3>llama.cpp b12842: faster tokenization (#33164)</h3><p>Tokenization in unicode.cpp was reworked for speed, always-true asserts were removed, and tests were added to test-unicode. The change is in backend-independent common code.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12842" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b12842</a></p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-11-28">
       <div class="cat-head"><h2>2026-11-28</h2><span class="count">1 items</span></div>
       <div class="apps news-list">
@@ -126,13 +134,6 @@
       <div class="apps news-list">
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">llama-quantize</span> <span class="badge">mixed precision</span> <span class="badge">b12669</span> <h3>llama.cpp b12669: llama-quantize can now pick quant types automatically to hit a target size</h3><p>llama-quantize gains a --target-size option that automatically chooses the mix of quant types with the lowest error for a given file size or bits-per-weight target (PR #15550). This makes it easier to produce GGUFs that fit a device&#x27;s memory budget. The build also fixes a linking bug with BUILD_SHARED_LIBS=OFF.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12669" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b12669</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Metal</span> <span class="badge">BF16</span> <span class="badge">b12668</span> <h3>llama.cpp b12668: Metal MUL_MAT / MUL_MAT_ID support BF16 and F32 src1</h3><p>The Metal backend now accepts BF16 and F32-precision src1 for MUL_MAT and the MoE MUL_MAT_ID op (PR #32677), including BF16 support without the tensor API and a cleanup of the MoE precision policy.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12668" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b12668</a></p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-11-24">
-      <div class="cat-head"><h2>2026-11-24</h2><span class="count">2 items</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">chat template</span> <span class="badge">LFM2.5-VL</span> <span class="badge">b12645</span> <h3>llama.cpp b12645: fixes LFM2.5-VL chat template detection</h3><p>Fixes chat template detection for Liquid AI&#x27;s vision-language LFM2.5-VL models (PR #32843). Published as a pre-release build on Nov 23.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12645" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b12645</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">chat parser</span> <span class="badge">Inkling</span> <span class="badge">b12650</span> <h3>llama.cpp b12650: improved Inkling parser and grammar</h3><p>Improves the chat output parser and grammar handling for Thinking Machines&#x27; Inkling models (PR #32833). Published as a pre-release build on Nov 23.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12650" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b12650</a></p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->
