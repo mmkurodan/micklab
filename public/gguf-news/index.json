@@ -1,6 +1,12 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "days": [
+    {
+      "date": "2026-11-30",
+      "count": 0,
+      "headlines": [],
+      "headlines_en": []
+    },
     {
       "date": "2026-11-29",
       "count": 3,
