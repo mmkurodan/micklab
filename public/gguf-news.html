@@ -98,6 +98,12 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-12-01">
+      <div class="cat-head"><h2>2026-12-01</h2><span class="count">1 件</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><span class="badge">8B</span> <span class="badge">翻訳</span> <span class="badge">Q4_K_M</span> <span class="badge">IQ4_XS</span> <span class="badge">Q8_0</span> <span class="badge">Tencent</span> <h3>Tencent の翻訳特化モデル「Hy-MT3-7B」（8B）の GGUF、Xylolabs 版に imatrix を追加（11/29）</h3><p>Tencent の多言語翻訳モデル Hy-MT3-7B（約8Bパラメータ、99言語対応、Apache-2.0、アーキテクチャ hunyuan-dense）の GGUF 版。Xylolabs のリポジトリでは Q8_0 から Q2_K（Q4_K_M 約4.6GB、IQ4_XS 約4.2GB など）を提供し、2026-11-29 に imatrix ファイルを追加した。Tencent 公式の GGUF リポジトリ（tencent/Hy-MT3-7B-GGUF）や mradermacher 版も公開されている。指定コミット以降の llama.cpp が必要とされる。</p><p class="news-src"><a href="https://huggingface.co/Xylolabs/Hy-MT3-7B-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/Xylolabs/Hy-MT3-7B-GGUF</a></p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-11-30">
       <div class="cat-head"><h2>2026-11-30</h2><span class="count">0 件</span></div>
       <div class="apps news-list">
@@ -125,14 +131,6 @@
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">release</span> <span class="badge">v1.1.0</span> <h3>llama.cpp v1.1.0 を正式リリース</h3><p>1.0.0 に続くセマンティックバージョンの正式版として v1.1.0 タグが 2026-11-26 に作成された。本体のバージョン番号を 1.1.0 に上げる変更（#33043）がマージされ、同時期に ggml 側も 1.1.x に更新されている。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Hexagon</span> <span class="badge">Snapdragon</span> <span class="badge">NPU</span> <h3>llama.cpp：ggml-hexagon 2.0 で INT-HMX（W8A8）行列積や F16 自動変換に対応（#32582）</h3><p>Snapdragon NPU 向けの Hexagon バックエンドが大幅改修された。HMX による W8A8 整数行列積（既定のモード）、F32 から F16 への自動変換、汎用 DMA パイプライン、Q8_0 KV の Flash Attention などを追加し、RoPE・softmax・SSM 系など多くの演算も F16/DMA 対応で最適化。Snapdragon 向けドキュメントも更新された。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/commit/e0f884d4058d7acc117eb768a0a1c5290d0a8b94" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/commit/e0f884d4058d7acc117eb768a0a1c5290d0a8b94</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">OpenCL</span> <span class="badge">Adreno</span> <span class="badge">Android</span> <h3>llama.cpp：OpenCL で Adreno A850 向け MoE int8 カーネルと投機的デコード検証用 GEMV を追加</h3><p>Adreno A850 向けの MoE int8 カーネルのホスト側処理が追加された（#33069）。あわせて、投機的デコードの検証ステップで使う複数トークンの F32 GEMV が OpenCL に追加された（#33098、Qualcomm の開発者が共著）。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/commit/47d6192fce301f627c4d3e1c6910588c364dce0e" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/commit/47d6192fce301f627c4d3e1c6910588c364dce0e</a></p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-11-26">
-      <div class="cat-head"><h2>2026-11-26</h2><span class="count">3 件</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Inkling 2</span> <span class="badge">speculative decoding</span> <h3>llama.cpp が Inkling 2 の DSpark 投機的デコードに対応（#32218）</h3><p>公式リポジトリに Inkling 2 向け DSpark（ドラフト生成による投機的デコード）対応がマージされた。変換スクリプトと C++ 側の実装が追加され、temperature &gt; 0 時の処理やドラフト状態幅・再シード順の修正、他の DSpark 実装とドラフトトークン数の扱いを揃える変更が含まれる。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/commit/33aeb17f85869279e3821f746bc645357139bc2c" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/commit/33aeb17f85869279e3821f746bc645357139bc2c</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">ARM</span> <span class="badge">Android</span> <span class="badge">Q4_0</span> <span class="badge">Q8_0</span> <h3>llama.cpp：dotprod 非対応の ARMv8.0 向けに Q4_0 / Q8_0 のリパックカーネルを追加（#32142）</h3><p>ggml-cpu に、dotprod 命令を持たない 64bit ARMv8.0 CPU 向けの最適化リパックカーネル（Q4_0 / Q8_0）が追加された。Apple 向けアーキテクチャは対象外。古い・廉価な Android 端末での CPU 推論に関係する変更。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/commit/f20c5907c00c1a7edc32209aa97df992152b10b8" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/commit/f20c5907c00c1a7edc32209aa97df992152b10b8</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">OpenCL</span> <span class="badge">MoE</span> <span class="badge">mxfp4</span> <h3>llama.cpp：OpenCL に MoE 向け coopmat カーネルを追加（#32971）</h3><p>OpenCL バックエンドに、cooperative matrix を使う MoE 用カーネルが追加された。対応量子化は q4_0 / q4_1 / q4_k / q5_0 / q5_1 / q5_k / q6_k / mxfp4。同時期に OpenCL の GDN の QK オフセット修正（#32747）も入っている。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/commit/e6443bd7eb970d940b0669cd9ea0d82d91d620a1" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/commit/e6443bd7eb970d940b0669cd9ea0d82d91d620a1</a></p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->

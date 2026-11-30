@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01",
+  "items": [
+    {
+      "title": "Tencent の翻訳特化モデル「Hy-MT3-7B」（8B）の GGUF、Xylolabs 版に imatrix を追加（11/29）",
+      "title_en": "Xylolabs adds imatrix to its GGUF build of Tencent's 8B translation model Hy-MT3-7B (Nov 29)",
+      "summary_ja": "Tencent の多言語翻訳モデル Hy-MT3-7B（約8Bパラメータ、99言語対応、Apache-2.0、アーキテクチャ hunyuan-dense）の GGUF 版。Xylolabs のリポジトリでは Q8_0 から Q2_K（Q4_K_M 約4.6GB、IQ4_XS 約4.2GB など）を提供し、2026-11-29 に imatrix ファイルを追加した。Tencent 公式の GGUF リポジトリ（tencent/Hy-MT3-7B-GGUF）や mradermacher 版も公開されている。指定コミット以降の llama.cpp が必要とされる。",
+      "summary_en": "GGUF builds of Tencent's multilingual translation model Hy-MT3-7B (about 8B parameters, 99 languages, Apache-2.0, hunyuan-dense architecture). Xylolabs' repo offers Q8_0 down to Q2_K (Q4_K_M about 4.6 GB, IQ4_XS about 4.2 GB, etc.) and added an imatrix file on 2026-11-29. Official Tencent GGUFs (tencent/Hy-MT3-7B-GGUF) and mradermacher builds are also available. A recent llama.cpp commit is required.",
+      "tags": ["8B", "翻訳", "Q4_K_M", "IQ4_XS", "Q8_0", "Tencent"],
+      "url": "https://huggingface.co/Xylolabs/Hy-MT3-7B-GGUF"
+    }
+  ]
+}
