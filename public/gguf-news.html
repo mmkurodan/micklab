@@ -98,6 +98,14 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-12-02">
+      <div class="cat-head"><h2>2026-12-02</h2><span class="count">3 件</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Hexagon</span> <span class="badge">NPU</span> <span class="badge">Android</span> <span class="badge">W8A8</span> <h3>llama.cpp：Hexagon の W8A8 HMX 行列積にオンライン FWHT-32 と Quant Scales を追加（#33347、11/30 マージ）</h3><p>Snapdragon の Hexagon NPU 向けバックエンドで、MUL_MAT / MUL_MAT_ID（W8A8 HMX）にオプションの高速ウォルシュ・アダマール変換（FWHT-32）を追加。環境変数 GGML_HEXAGON_MM_FWHT で有効化し、外れ値をならして動的量子化の精度を高める狙い。作者の測定（v81 HTP）では5モデルで KL ダイバージェンスが約3.2〜3.9分の1に下がった。あわせて Quant Scales に対応し、gemma-4-26B などの MoE で MUL_MAT_ID が拒否される問題も解消している。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/pull/33347" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/pull/33347</a></p></div>
+        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">llama-server</span> <span class="badge">API</span> <h3>llama.cpp b12855：Anthropic 互換 /v1/messages の応答に処理時間（timings）を追加（#30244）</h3><p>llama-server の Anthropic 互換エンドポイント /v1/messages で、非ストリーミング応答とストリーミングの最後の message_delta イベントに timings オブジェクトを含めるようにした。OpenAI 互換の chat / Responses API と同じ挙動になり、これまで速度が -1 と表示されていたクライアント（llama-swap など）でもプロンプト処理・生成速度を取得できる。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12855" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12855</a></p></div>
+        <div class="card news-item"><span class="badge">4B</span> <span class="badge">9B</span> <span class="badge">Vision</span> <span class="badge">Q4_K_M</span> <span class="badge">Q6_K</span> <span class="badge">Q8_0</span> <span class="badge">教育</span> <h3>教育特化の画像対応モデル「Omni-Edu」4B / 9B の公式 GGUF を OpenDCAI が公開</h3><p>北京大学などのチームによる教育・学習支援向けの画像＋テキストモデル Omni-Edu（Qwen3.5-4B / 9B-Base ベース）の GGUF 版。各サイズとも BF16、Q8_0、Q6_K、Q4_K_M を用意し、画像入力用の mmproj（F16）を同梱する。Q4_K_M は 4B が約2.5GiB、9B が約5.2GiB。ライセンスは上流モデルの条件に従うとされる。27B 版もあるが 12B 超のためここでは対象外。</p><p class="news-src"><a href="https://huggingface.co/OpenDCAI/Omni-Edu-4B-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/OpenDCAI/Omni-Edu-4B-GGUF</a></p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-12-01">
       <div class="cat-head"><h2>2026-12-01</h2><span class="count">1 件</span></div>
       <div class="apps news-list">
@@ -122,15 +130,6 @@
       <div class="cat-head"><h2>2026-11-28</h2><span class="count">1 件</span></div>
       <div class="apps news-list">
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">bugfix</span> <span class="badge">b12779</span> <h3>llama.cpp b12779：Hadamard 折り込み済みモデルを -sm tensor で読み込んだ際のクラッシュを明確なエラーに変更（#33080）</h3><p>prism.hadamard を使う Prism Bonsai 系モデルを分割モード tensor（-sm tensor）で読み込むと、meta バックエンドで GGML_ASSERT により異常終了していた。この修正で、該当モデルではこの分割モードを受け付けず、理由を示すメッセージを出して読み込みを中止するようになった。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12779" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12779</a></p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-11-27">
-      <div class="cat-head"><h2>2026-11-27</h2><span class="count">4 件</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><span class="badge">12B (MoE, 2.5B active)</span> <span class="badge">Q4_K_M</span> <span class="badge">IQ4_XS</span> <span class="badge">Q8_0</span> <span class="badge">coding</span> <h3>JetBrains のコーディング向け MoE「Mellum2.1 Instruct」12B の GGUF を bartowski が公開</h3><p>JetBrains の Mellum2.1-12B-A2.5B-Instruct（総 12B・アクティブ 2.5B の MoE、Apache 2.0）を bartowski が imatrix 量子化で GGUF 化。思考過程を出さずに直接答える指示追従版で、エージェント的なコーディング用途を想定している。IQ2_M（約 5.4GB）から bf16 まで揃い、推奨は Q4_K_M（約 8.8GB）。llama.cpp b12600 以降が必要とされる。</p><p class="news-src"><a href="https://huggingface.co/bartowski/Mellum2.1-12B-A2.5B-Instruct-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/bartowski/Mellum2.1-12B-A2.5B-Instruct-GGUF</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">release</span> <span class="badge">v1.1.0</span> <h3>llama.cpp v1.1.0 を正式リリース</h3><p>1.0.0 に続くセマンティックバージョンの正式版として v1.1.0 タグが 2026-11-26 に作成された。本体のバージョン番号を 1.1.0 に上げる変更（#33043）がマージされ、同時期に ggml 側も 1.1.x に更新されている。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Hexagon</span> <span class="badge">Snapdragon</span> <span class="badge">NPU</span> <h3>llama.cpp：ggml-hexagon 2.0 で INT-HMX（W8A8）行列積や F16 自動変換に対応（#32582）</h3><p>Snapdragon NPU 向けの Hexagon バックエンドが大幅改修された。HMX による W8A8 整数行列積（既定のモード）、F32 から F16 への自動変換、汎用 DMA パイプライン、Q8_0 KV の Flash Attention などを追加し、RoPE・softmax・SSM 系など多くの演算も F16/DMA 対応で最適化。Snapdragon 向けドキュメントも更新された。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/commit/e0f884d4058d7acc117eb768a0a1c5290d0a8b94" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/commit/e0f884d4058d7acc117eb768a0a1c5290d0a8b94</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">OpenCL</span> <span class="badge">Adreno</span> <span class="badge">Android</span> <h3>llama.cpp：OpenCL で Adreno A850 向け MoE int8 カーネルと投機的デコード検証用 GEMV を追加</h3><p>Adreno A850 向けの MoE int8 カーネルのホスト側処理が追加された（#33069）。あわせて、投機的デコードの検証ステップで使う複数トークンの F32 GEMV が OpenCL に追加された（#33098、Qualcomm の開発者が共著）。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/commit/47d6192fce301f627c4d3e1c6910588c364dce0e" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/commit/47d6192fce301f627c4d3e1c6910588c364dce0e</a></p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->

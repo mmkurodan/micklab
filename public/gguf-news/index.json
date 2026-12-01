@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "days": [
+    {
+      "date": "2026-12-02",
+      "count": 3,
+      "headlines": [
+        "llama.cpp：Hexagon の W8A8 HMX 行列積にオンライン FWHT-32 と Quant Scales を追加（#33347、11/30 マージ）",
+        "llama.cpp b12855：Anthropic 互換 /v1/messages の応答に処理時間（timings）を追加（#30244）",
+        "教育特化の画像対応モデル「Omni-Edu」4B / 9B の公式 GGUF を OpenDCAI が公開"
+      ],
+      "headlines_en": [
+        "llama.cpp: Hexagon W8A8 HMX matmul gains online FWHT-32 and Quant Scales (#33347, merged Nov 30)",
+        "llama.cpp b12855: Anthropic-compatible /v1/messages responses now include timings (#30244)",
+        "OpenDCAI publishes official GGUFs of the education-focused vision models Omni-Edu 4B / 9B"
+      ]
+    },
     {
       "date": "2026-12-01",
       "count": 1,
