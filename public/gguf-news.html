@@ -98,6 +98,13 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-12-03">
+      <div class="cat-head"><h2>2026-12-03</h2><span class="count">2 件</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><span class="badge">1.5B</span> <span class="badge">2.9B</span> <span class="badge">7.2B</span> <span class="badge">RWKV</span> <span class="badge">Q4_K_M</span> <span class="badge">Q6_K</span> <span class="badge">Q8_0</span> <h3>RNN 系モデル RWKV-7 の新チェックポイント「G1m」（11/30）の GGUF が 1.5B / 2.9B / 7.2B で登場</h3><p>BlinkDL の RWKV-7 G1 系列で 2026-11-30 付けの G1m チェックポイントが出たのに合わせ、shoumenchougou が llama.cpp 向け GGUF を公開。各サイズとも Q4_K_M、Q5_K_M、Q6_K、Q8_0、FP16 を用意し、Q4_K_M は 1.5B が約0.95GiB、7.2B が約4.27GiB。コンテキスト長は 65,536 トークンで、ライセンスは Apache-2.0。GGUF ページでは指示追従の調整を受けていないベースモデル扱いと説明されている。rwkv7 アーキテクチャを認識する新しめの llama.cpp が必要。13.3B 版もあるが 12B 超のため対象外。</p><p class="news-src"><a href="https://huggingface.co/shoumenchougou/RWKV7-G1m-1.5B-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/shoumenchougou/RWKV7-G1m-1.5B-GGUF</a></p></div>
+        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">新アーキテクチャ</span> <span class="badge">Apertus</span> <span class="badge">8B</span> <h3>llama.cpp b12898：スイス発のオープンモデル Apertus v1.5 のテキスト推論に対応（#32880）</h3><p>12/1 公開のビルド b12898 で、Swiss AI の Apertus v1.5（8B / 70B）のテキスト生成に対応。語彙の検証、チャットテンプレートとツール呼び出しの解析を追加し、変換スクリプトは元のチェックポイント形式と Transformers 統合版の形式の両方を扱える。画像・音声入力は別 PR に分けて後日対応の予定。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12898" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12898</a></p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-12-02">
       <div class="cat-head"><h2>2026-12-02</h2><span class="count">3 件</span></div>
       <div class="apps news-list">
@@ -124,12 +131,6 @@
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Hexagon</span> <span class="badge">NPU</span> <span class="badge">Snapdragon</span> <span class="badge">バグ修正</span> <h3>llama.cpp b12810：Hexagon の HMX 行列積で活性値・重みスケーリングの精度問題を修正し、W8A8+F16 ハイブリッドモードを廃止（#33166）</h3><p>Snapdragon の Hexagon NPU 向け ggml-hexagon バックエンドで、HMX を使う整数行列積と Flash Attention カーネルのスケーリング処理に精度上の問題があったため修正されました。あわせて、不要になった W8A8+F16 のハイブリッドモードが削除されています。Qualcomm の開発者が共著者に入っています。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12810" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12810</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Vulkan</span> <span class="badge">Flash Attention</span> <span class="badge">Inkling 2</span> <h3>llama.cpp b12809：Vulkan の Flash Attention が Inkling 2 Mini の compact bias に対応（#32898）</h3><p>Vulkan バックエンドの Flash Attention シェーダー（coopmat1/coopmat2、デコード、プリフィル）に、Inkling 2 Mini が使う compact bias の処理が追加されました。RDNA での性能低下の修正やロードのまとめ処理も含まれ、test-backend-ops にテストが追加されています。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12809" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12809</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">トークナイザー</span> <span class="badge">高速化</span> <h3>llama.cpp b12842：トークナイズ処理を高速化（#33164）</h3><p>unicode.cpp のトークナイズ処理が見直され高速化されました。常に真になる assert の削除なども行われ、test-unicode にテストが追加されています。バックエンドに依存しない共通部分の変更です。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12842" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12842</a></p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-11-28">
-      <div class="cat-head"><h2>2026-11-28</h2><span class="count">1 件</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">bugfix</span> <span class="badge">b12779</span> <h3>llama.cpp b12779：Hadamard 折り込み済みモデルを -sm tensor で読み込んだ際のクラッシュを明確なエラーに変更（#33080）</h3><p>prism.hadamard を使う Prism Bonsai 系モデルを分割モード tensor（-sm tensor）で読み込むと、meta バックエンドで GGML_ASSERT により異常終了していた。この修正で、該当モデルではこの分割モードを受け付けず、理由を示すメッセージを出して読み込みを中止するようになった。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12779" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12779</a></p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->

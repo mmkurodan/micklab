@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "items": [
+    {
+      "title": "RNN 系モデル RWKV-7 の新チェックポイント「G1m」（11/30）の GGUF が 1.5B / 2.9B / 7.2B で登場",
+      "title_en": "GGUFs of RWKV-7 \"G1m\" checkpoints (Nov 30) arrive in 1.5B / 2.9B / 7.2B sizes",
+      "summary_ja": "BlinkDL の RWKV-7 G1 系列で 2026-11-30 付けの G1m チェックポイントが出たのに合わせ、shoumenchougou が llama.cpp 向け GGUF を公開。各サイズとも Q4_K_M、Q5_K_M、Q6_K、Q8_0、FP16 を用意し、Q4_K_M は 1.5B が約0.95GiB、7.2B が約4.27GiB。コンテキスト長は 65,536 トークンで、ライセンスは Apache-2.0。GGUF ページでは指示追従の調整を受けていないベースモデル扱いと説明されている。rwkv7 アーキテクチャを認識する新しめの llama.cpp が必要。13.3B 版もあるが 12B 超のため対象外。",
+      "summary_en": "Following BlinkDL's RWKV-7 G1m checkpoints dated 2026-11-30, shoumenchougou has published GGUFs for llama.cpp. Each size offers Q4_K_M, Q5_K_M, Q6_K, Q8_0 and FP16; Q4_K_M is about 0.95 GiB for 1.5B and 4.27 GiB for 7.2B. Context length is 65,536 tokens and the license is Apache-2.0. The GGUF pages describe it as a base model rather than an instruction-tuned assistant. A recent llama.cpp build that recognizes the rwkv7 architecture is required. A 13.3B variant also exists but is out of scope (over 12B).",
+      "tags": ["1.5B", "2.9B", "7.2B", "RWKV", "Q4_K_M", "Q6_K", "Q8_0"],
+      "url": "https://huggingface.co/shoumenchougou/RWKV7-G1m-1.5B-GGUF"
+    },
+    {
+      "title": "llama.cpp b12898：スイス発のオープンモデル Apertus v1.5 のテキスト推論に対応（#32880）",
+      "title_en": "llama.cpp b12898: text support for Apertus v1.5 (#32880)",
+      "summary_ja": "12/1 公開のビルド b12898 で、Swiss AI の Apertus v1.5（8B / 70B）のテキスト生成に対応。語彙の検証、チャットテンプレートとツール呼び出しの解析を追加し、変換スクリプトは元のチェックポイント形式と Transformers 統合版の形式の両方を扱える。画像・音声入力は別 PR に分けて後日対応の予定。",
+      "summary_en": "Build b12898, released Dec 1, adds text generation support for Swiss AI's Apertus v1.5 (8B / 70B). It adds vocabulary validation, a chat template and tool-call parsing, and the converter handles both the original checkpoint layout and the in-progress Transformers integration layout. Image and audio input were split into a separate PR for later.",
+      "tags": ["llama.cpp", "新アーキテクチャ", "Apertus", "8B"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12898"
+    }
+  ]
+}

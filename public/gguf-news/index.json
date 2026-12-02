@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "days": [
+    {
+      "date": "2026-12-03",
+      "count": 2,
+      "headlines": [
+        "RNN 系モデル RWKV-7 の新チェックポイント「G1m」（11/30）の GGUF が 1.5B / 2.9B / 7.2B で登場",
+        "llama.cpp b12898：スイス発のオープンモデル Apertus v1.5 のテキスト推論に対応（#32880）"
+      ],
+      "headlines_en": [
+        "GGUFs of RWKV-7 \"G1m\" checkpoints (Nov 30) arrive in 1.5B / 2.9B / 7.2B sizes",
+        "llama.cpp b12898: text support for Apertus v1.5 (#32880)"
+      ]
+    },
     {
       "date": "2026-12-02",
       "count": 3,
