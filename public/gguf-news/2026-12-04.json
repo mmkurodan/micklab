@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-04",
+  "items": [
+    {
+      "title": "IBM が文書・図表読み取り向けの画像対応モデル「Granite Vision 5.0 4B」の公式 GGUF を公開",
+      "title_en": "IBM publishes official GGUF of Granite Vision 5.0 4B, a vision model for documents and charts",
+      "summary_ja": "IBM が 11/30 に発表した Granite Vision 5.0 4B（言語部 約3.4B＋画像エンコーダ等 約0.6B）の GGUF を ibm-granite が公開。グラフや複雑な表の読み取り、請求書・帳票からの JSON スキーマに沿った項目抽出、画面のUI要素検出などが主な用途。量子化は Q4_K_M（約2.1GB）、Q5_K_M、Q6_K、Q8_0、BF16 で、画像入力には同梱の mmproj ファイルを --mmproj で指定する。ライセンスは Apache-2.0。",
+      "summary_en": "ibm-granite has published GGUFs of Granite Vision 5.0 4B (about 3.4B language model plus ~0.6B vision encoder and projectors), announced by IBM on Nov 30. It targets chart and complex-table reading, JSON-schema field extraction from invoices and forms, and UI-element detection in screenshots. Quants are Q4_K_M (about 2.1 GB), Q5_K_M, Q6_K, Q8_0 and BF16; image input uses the bundled mmproj file via --mmproj. License: Apache-2.0.",
+      "tags": ["4B", "Vision", "Q4_K_M", "Q8_0", "公式"],
+      "url": "https://huggingface.co/ibm-granite/granite-vision-5.0-4b-GGUF"
+    },
+    {
+      "title": "Mistral の画像・動画・テキスト埋め込みモデル「Multimodal Embed（Clipstral）」1B の GGUF が登場",
+      "title_en": "GGUF of Mistral Multimodal Embed (Clipstral) 1B, an image/video/text embedding model, appears",
+      "summary_ja": "Mistral AI が 11/30 に Apache-2.0 で公開した約1.2B のマルチモーダル埋め込みモデル（テキスト・画像・動画を同じ1024次元ベクトルに変換）を、AtomicChat が GGUF 化。Q2_K（約0.47GB）、Q3_K、Q4_0（約0.70GB）、Q8_0 を用意。ただし独自アーキテクチャのため、モデルカードでは llama.cpp でのネイティブ実行は未検証とされ、同梱の Python ローダーでの利用を案内している。",
+      "summary_en": "AtomicChat has converted Mistral AI's ~1.2B multimodal embedding model (released Nov 30 under Apache-2.0; maps text, images and video clips into the same 1024-dim vectors) to GGUF, with Q2_K (about 0.47 GB), Q3_K, Q4_0 (about 0.70 GB) and Q8_0. Because it uses a custom architecture, the model card says native llama.cpp inference is unverified and recommends the bundled Python loader instead.",
+      "tags": ["1B", "Embedding", "Q4_0", "Q8_0"],
+      "url": "https://huggingface.co/AtomicChat/Mistral-Multimodal-Embed-1B-GGUF"
+    },
+    {
+      "title": "llama.cpp b12930：Vulkan の topk_moe が MoE ルーターのバイアスに対応（#32957）",
+      "title_en": "llama.cpp b12930: Vulkan topk_moe now handles router bias (#32957)",
+      "summary_ja": "12/2 公開のビルド b12930 で、Vulkan バックエンドの MoE 用 top-k 選択処理が、値のクランプではなくバイアス付きのルーティングを扱えるように更新された。Vulkan は Android の GPU 推論でも使われるバックエンド。",
+      "summary_en": "Build b12930, released Dec 2, updates the Vulkan backend's MoE top-k selection (topk_moe) to handle bias-based routing instead of clamping. Vulkan is also a backend used for GPU inference on Android.",
+      "tags": ["llama.cpp", "Vulkan", "MoE"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12930"
+    },
+    {
+      "title": "llama.cpp b12934：BF16 カーネルの無い演算で BF16 入力を受け付けないよう修正（CPU / CUDA、#33190）",
+      "title_en": "llama.cpp b12934: reject BF16 inputs for ops without a BF16 kernel on CPU / CUDA (#33190)",
+      "summary_ja": "12/3 公開のビルド b12934 で、CPU と CUDA バックエンドの対応判定（supports_op）が、BF16 用の実装を持たない演算に BF16 入力が来た場合は「非対応」と返すよう修正された。対応外の演算が誤って割り当てられるのを防ぐ不具合修正。",
+      "summary_en": "Build b12934, released Dec 3, changes supports_op in the CPU and CUDA backends to report BF16 inputs as unsupported for ops that lack a BF16 kernel, preventing such ops from being wrongly scheduled on those backends.",
+      "tags": ["llama.cpp", "不具合修正", "BF16"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12934"
+    }
+  ]
+}

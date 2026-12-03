@@ -98,6 +98,15 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-12-04">
+      <div class="cat-head"><h2>2026-12-04</h2><span class="count">4 件</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><span class="badge">4B</span> <span class="badge">Vision</span> <span class="badge">Q4_K_M</span> <span class="badge">Q8_0</span> <span class="badge">公式</span> <h3>IBM が文書・図表読み取り向けの画像対応モデル「Granite Vision 5.0 4B」の公式 GGUF を公開</h3><p>IBM が 11/30 に発表した Granite Vision 5.0 4B（言語部 約3.4B＋画像エンコーダ等 約0.6B）の GGUF を ibm-granite が公開。グラフや複雑な表の読み取り、請求書・帳票からの JSON スキーマに沿った項目抽出、画面のUI要素検出などが主な用途。量子化は Q4_K_M（約2.1GB）、Q5_K_M、Q6_K、Q8_0、BF16 で、画像入力には同梱の mmproj ファイルを --mmproj で指定する。ライセンスは Apache-2.0。</p><p class="news-src"><a href="https://huggingface.co/ibm-granite/granite-vision-5.0-4b-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/ibm-granite/granite-vision-5.0-4b-GGUF</a></p></div>
+        <div class="card news-item"><span class="badge">1B</span> <span class="badge">Embedding</span> <span class="badge">Q4_0</span> <span class="badge">Q8_0</span> <h3>Mistral の画像・動画・テキスト埋め込みモデル「Multimodal Embed（Clipstral）」1B の GGUF が登場</h3><p>Mistral AI が 11/30 に Apache-2.0 で公開した約1.2B のマルチモーダル埋め込みモデル（テキスト・画像・動画を同じ1024次元ベクトルに変換）を、AtomicChat が GGUF 化。Q2_K（約0.47GB）、Q3_K、Q4_0（約0.70GB）、Q8_0 を用意。ただし独自アーキテクチャのため、モデルカードでは llama.cpp でのネイティブ実行は未検証とされ、同梱の Python ローダーでの利用を案内している。</p><p class="news-src"><a href="https://huggingface.co/AtomicChat/Mistral-Multimodal-Embed-1B-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/AtomicChat/Mistral-Multimodal-Embed-1B-GGUF</a></p></div>
+        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Vulkan</span> <span class="badge">MoE</span> <h3>llama.cpp b12930：Vulkan の topk_moe が MoE ルーターのバイアスに対応（#32957）</h3><p>12/2 公開のビルド b12930 で、Vulkan バックエンドの MoE 用 top-k 選択処理が、値のクランプではなくバイアス付きのルーティングを扱えるように更新された。Vulkan は Android の GPU 推論でも使われるバックエンド。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12930" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12930</a></p></div>
+        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">不具合修正</span> <span class="badge">BF16</span> <h3>llama.cpp b12934：BF16 カーネルの無い演算で BF16 入力を受け付けないよう修正（CPU / CUDA、#33190）</h3><p>12/3 公開のビルド b12934 で、CPU と CUDA バックエンドの対応判定（supports_op）が、BF16 用の実装を持たない演算に BF16 入力が来た場合は「非対応」と返すよう修正された。対応外の演算が誤って割り当てられるのを防ぐ不具合修正。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12934" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12934</a></p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-12-03">
       <div class="cat-head"><h2>2026-12-03</h2><span class="count">2 件</span></div>
       <div class="apps news-list">
@@ -123,14 +132,6 @@
       <div class="cat-head"><h2>2026-11-30</h2><span class="count">0 件</span></div>
       <div class="apps news-list">
         <div class="card news-item"><p>目立った新着なし</p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-11-29">
-      <div class="cat-head"><h2>2026-11-29</h2><span class="count">3 件</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Hexagon</span> <span class="badge">NPU</span> <span class="badge">Snapdragon</span> <span class="badge">バグ修正</span> <h3>llama.cpp b12810：Hexagon の HMX 行列積で活性値・重みスケーリングの精度問題を修正し、W8A8+F16 ハイブリッドモードを廃止（#33166）</h3><p>Snapdragon の Hexagon NPU 向け ggml-hexagon バックエンドで、HMX を使う整数行列積と Flash Attention カーネルのスケーリング処理に精度上の問題があったため修正されました。あわせて、不要になった W8A8+F16 のハイブリッドモードが削除されています。Qualcomm の開発者が共著者に入っています。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12810" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12810</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Vulkan</span> <span class="badge">Flash Attention</span> <span class="badge">Inkling 2</span> <h3>llama.cpp b12809：Vulkan の Flash Attention が Inkling 2 Mini の compact bias に対応（#32898）</h3><p>Vulkan バックエンドの Flash Attention シェーダー（coopmat1/coopmat2、デコード、プリフィル）に、Inkling 2 Mini が使う compact bias の処理が追加されました。RDNA での性能低下の修正やロードのまとめ処理も含まれ、test-backend-ops にテストが追加されています。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12809" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12809</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">トークナイザー</span> <span class="badge">高速化</span> <h3>llama.cpp b12842：トークナイズ処理を高速化（#33164）</h3><p>unicode.cpp のトークナイズ処理が見直され高速化されました。常に真になる assert の削除なども行われ、test-unicode にテストが追加されています。バックエンドに依存しない共通部分の変更です。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12842" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12842</a></p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->

@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "days": [
+    {
+      "date": "2026-12-04",
+      "count": 4,
+      "headlines": [
+        "IBM が文書・図表読み取り向けの画像対応モデル「Granite Vision 5.0 4B」の公式 GGUF を公開",
+        "Mistral の画像・動画・テキスト埋め込みモデル「Multimodal Embed（Clipstral）」1B の GGUF が登場",
+        "llama.cpp b12930：Vulkan の topk_moe が MoE ルーターのバイアスに対応（#32957）"
+      ],
+      "headlines_en": [
+        "IBM publishes official GGUF of Granite Vision 5.0 4B, a vision model for documents and charts",
+        "GGUF of Mistral Multimodal Embed (Clipstral) 1B, an image/video/text embedding model, appears",
+        "llama.cpp b12930: Vulkan topk_moe now handles router bias (#32957)"
+      ]
+    },
     {
       "date": "2026-12-03",
       "count": 2,
