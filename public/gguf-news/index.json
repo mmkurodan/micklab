@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "days": [
+    {
+      "date": "2026-12-05",
+      "count": 3,
+      "headlines": [
+        "Unsloth が医療向けマルチモーダルモデル「MedGemma 2 E4B」の GGUF を公開",
+        "llama.cpp b12935：OVHcloud のハイブリッド MoE「Olala」用のチャットパーサーを追加（#33514）",
+        "llama.cpp b12938：Amazon の初のオープンウェイトモデル「Ergo」に対応（#33485）"
+      ],
+      "headlines_en": [
+        "Unsloth publishes GGUFs of MedGemma 2 E4B, a medical multimodal model",
+        "llama.cpp b12935: chat parser for OVHcloud's hybrid MoE Olala (#33514)",
+        "llama.cpp b12938: support for Amazon Ergo, Amazon's first open-weights model (#33485)"
+      ]
+    },
     {
       "date": "2026-12-04",
       "count": 4,

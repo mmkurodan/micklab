@@ -98,6 +98,14 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-12-05">
+      <div class="cat-head"><h2>2026-12-05</h2><span class="count">3 items</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><span class="badge">8B (E4B)</span> <span class="badge">Vision</span> <span class="badge">UD-Q4_K_XL</span> <span class="badge">Q8_K_XL</span> <span class="badge">Medical</span> <h3>Unsloth publishes GGUFs of MedGemma 2 E4B, a medical multimodal model</h3><p>Unsloth has converted google/medgemma-2-E4B-it, Google&#x27;s Gemma 4-based instruction-tuned model for medical text and image understanding, to GGUF. The model card gives about 8B total parameters (including per-layer embeddings) and 4.5B effective. Quants range from UD-IQ2_M (about 3.6 GB) through UD-Q4_K_XL (about 5.1 GB) to UD-Q8_K_XL and BF16. It is governed by the Health AI Developer Foundations (HAI-DEF) terms rather than a standard open-source license.</p><p class="news-src"><a href="https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF" target="_blank" rel="noopener">Source: https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF</a></p></div>
+        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">b12935</span> <span class="badge">チャットテンプレート</span> <span class="badge">ツール呼び出し</span> <h3>llama.cpp b12935: chat parser for OVHcloud&#x27;s hybrid MoE Olala (#33514)</h3><p>Build b12935 (Dec 3) adds a chat-output parser for Olala to common, handling its analysis, final and tools channels. Olala v1.0 Mini 7A1B is OVHcloud&#x27;s Apache-2.0 hybrid MoE (Mamba-3 plus attention layers) with 6.8B total and about 1B active parameters, released in November; the parser matters for separating reasoning, final answers and tool calls.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12935" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b12935</a></p></div>
+        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">b12938</span> <span class="badge">新アーキテクチャ</span> <h3>llama.cpp b12938: support for Amazon Ergo, Amazon&#x27;s first open-weights model (#33485)</h3><p>Build b12938 (Dec 3) adds model support for Amazon-FMR/Ergo. Ergo, released Dec 1, is a 1.1T-total / 55B-active MoE (8 of 256 routed experts plus 1 shared), so it is not a phone-class model, but this marks a new architecture in llama.cpp. Amazon distributes it in MXFP4, MXFP8 and BF16; no official GGUF is provided.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12938" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b12938</a></p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-12-04">
       <div class="cat-head"><h2>2026-12-04</h2><span class="count">4 items</span></div>
       <div class="apps news-list">
@@ -126,12 +134,6 @@
       <div class="cat-head"><h2>2026-12-01</h2><span class="count">1 items</span></div>
       <div class="apps news-list">
         <div class="card news-item"><span class="badge">8B</span> <span class="badge">翻訳</span> <span class="badge">Q4_K_M</span> <span class="badge">IQ4_XS</span> <span class="badge">Q8_0</span> <span class="badge">Tencent</span> <h3>Xylolabs adds imatrix to its GGUF build of Tencent&#x27;s 8B translation model Hy-MT3-7B (Nov 29)</h3><p>GGUF builds of Tencent&#x27;s multilingual translation model Hy-MT3-7B (about 8B parameters, 99 languages, Apache-2.0, hunyuan-dense architecture). Xylolabs&#x27; repo offers Q8_0 down to Q2_K (Q4_K_M about 4.6 GB, IQ4_XS about 4.2 GB, etc.) and added an imatrix file on 2026-11-29. Official Tencent GGUFs (tencent/Hy-MT3-7B-GGUF) and mradermacher builds are also available. A recent llama.cpp commit is required.</p><p class="news-src"><a href="https://huggingface.co/Xylolabs/Hy-MT3-7B-GGUF" target="_blank" rel="noopener">Source: https://huggingface.co/Xylolabs/Hy-MT3-7B-GGUF</a></p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-11-30">
-      <div class="cat-head"><h2>2026-11-30</h2><span class="count">0 items</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><p>No notable new GGUF releases today.</p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->

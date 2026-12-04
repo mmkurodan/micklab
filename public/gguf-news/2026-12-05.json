@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-05",
+  "items": [
+    {
+      "title": "Unsloth が医療向けマルチモーダルモデル「MedGemma 2 E4B」の GGUF を公開",
+      "title_en": "Unsloth publishes GGUFs of MedGemma 2 E4B, a medical multimodal model",
+      "summary_ja": "Gemma 4 をベースにした Google の医療テキスト・医用画像理解向けモデル google/medgemma-2-E4B-it（指示調整版）を unsloth が GGUF 化。モデルカードでは総パラメータ約 8B（per-layer embedding 込み）、実効 4.5B とされる。量子化は UD-IQ2_M（約3.6GB）から UD-Q4_K_XL（約5.1GB）、UD-Q8_K_XL、BF16 まで。ライセンスは Health AI Developer Foundations（HAI-DEF）利用規約で、Apache などとは条件が異なる点に注意。",
+      "summary_en": "Unsloth has converted google/medgemma-2-E4B-it, Google's Gemma 4-based instruction-tuned model for medical text and image understanding, to GGUF. The model card gives about 8B total parameters (including per-layer embeddings) and 4.5B effective. Quants range from UD-IQ2_M (about 3.6 GB) through UD-Q4_K_XL (about 5.1 GB) to UD-Q8_K_XL and BF16. It is governed by the Health AI Developer Foundations (HAI-DEF) terms rather than a standard open-source license.",
+      "tags": ["8B (E4B)", "Vision", "UD-Q4_K_XL", "Q8_K_XL", "Medical"],
+      "url": "https://huggingface.co/unsloth/medgemma-2-E4B-it-GGUF"
+    },
+    {
+      "title": "llama.cpp b12935：OVHcloud のハイブリッド MoE「Olala」用のチャットパーサーを追加（#33514）",
+      "title_en": "llama.cpp b12935: chat parser for OVHcloud's hybrid MoE Olala (#33514)",
+      "summary_ja": "12/3 のビルド b12935 で、Olala 向けのチャット出力パーサーが common に追加され、analysis／final／tools の各チャンネルを解釈できるようになった。Olala v1.0 Mini 7A1B は OVHcloud が 11 月に Apache-2.0 で公開した総 6.8B・アクティブ約 1B の MoE（Mamba-3 層と注意層のハイブリッド）で、思考過程と最終回答、ツール呼び出しを分けて扱う用途に関係する。",
+      "summary_en": "Build b12935 (Dec 3) adds a chat-output parser for Olala to common, handling its analysis, final and tools channels. Olala v1.0 Mini 7A1B is OVHcloud's Apache-2.0 hybrid MoE (Mamba-3 plus attention layers) with 6.8B total and about 1B active parameters, released in November; the parser matters for separating reasoning, final answers and tool calls.",
+      "tags": ["llama.cpp", "b12935", "チャットテンプレート", "ツール呼び出し"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12935"
+    },
+    {
+      "title": "llama.cpp b12938：Amazon の初のオープンウェイトモデル「Ergo」に対応（#33485）",
+      "title_en": "llama.cpp b12938: support for Amazon Ergo, Amazon's first open-weights model (#33485)",
+      "summary_ja": "12/3 のビルド b12938 で Amazon-FMR/Ergo のモデル対応が追加された。Ergo は 12/1 公開の総 1.1T・アクティブ 55B の MoE（256 エキスパート中 8＋共有 1）で、スマホ向けではないが新アーキテクチャ対応として記録。公式の配布は MXFP4／MXFP8／BF16 で、GGUF は Amazon からは提供されていない。",
+      "summary_en": "Build b12938 (Dec 3) adds model support for Amazon-FMR/Ergo. Ergo, released Dec 1, is a 1.1T-total / 55B-active MoE (8 of 256 routed experts plus 1 shared), so it is not a phone-class model, but this marks a new architecture in llama.cpp. Amazon distributes it in MXFP4, MXFP8 and BF16; no official GGUF is provided.",
+      "tags": ["llama.cpp", "b12938", "新アーキテクチャ"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12938"
+    }
+  ]
+}
