@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "days": [
+    {
+      "date": "2026-12-06",
+      "count": 3,
+      "headlines": [
+        "Tether の QVAC がスマホ向け画像対応モデル「VisionPsy2」850M / 490M の GGUF を公開",
+        "llama.cpp v1.1.1 正式リリース：Qwen4 アーキテクチャに対応",
+        "llama.cpp b13001：Hexagon NPU の FlashAttention を最適化（#33741）"
+      ],
+      "headlines_en": [
+        "Tether's QVAC releases GGUFs of VisionPsy2 850M / 490M, on-device vision-language models",
+        "llama.cpp v1.1.1 released with Qwen4 architecture support",
+        "llama.cpp b13001: FlashAttention optimizations for the Hexagon NPU backend (#33741)"
+      ]
+    },
     {
       "date": "2026-12-05",
       "count": 3,

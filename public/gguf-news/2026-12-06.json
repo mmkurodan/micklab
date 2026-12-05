@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-06",
+  "items": [
+    {
+      "title": "Tether の QVAC がスマホ向け画像対応モデル「VisionPsy2」850M / 490M の GGUF を公開",
+      "title_en": "Tether's QVAC releases GGUFs of VisionPsy2 850M / 490M, on-device vision-language models",
+      "summary_ja": "12/3 公開の 1B 未満の視覚言語モデル。VisionPsy2-850M は Qwen3.5-0.8B の構成をそのまま使い、490M は層数・MLP 幅・語彙を削って約 44% 小さくしたもの。safetensors と GGUF（Q4／Q8）で配布され、ライセンスは Apache 2.0（発表文には研究・教育目的との記述もあるため、利用前にモデルカードの確認を推奨）。開発元は Galaxy S26+ などで llama.cpp（Q4_0）を使った実測値を示しており、850M の初回トークンまで約 2.1 秒、ピークメモリ約 1.2GB としている。",
+      "summary_en": "Released Dec 3, these are sub-1B vision-language models. VisionPsy2-850M keeps the full Qwen3.5-0.8B architecture, while the 490M version is pruned in depth, MLP width and vocabulary (about 44% fewer parameters). Weights come as safetensors and GGUF (Q4/Q8) under Apache 2.0, though the announcement also mentions research and educational use, so check the model card first. The developers report on-device numbers measured with llama.cpp (Q4_0) on phones such as the Galaxy S26+: about 2.1 s to first token and about 1.2 GB peak memory for the 850M model.",
+      "tags": ["0.85B / 0.49B", "Vision", "Q4_0", "Q8", "Apache-2.0"],
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
+    },
+    {
+      "title": "llama.cpp v1.1.1 正式リリース：Qwen4 アーキテクチャに対応",
+      "title_en": "llama.cpp v1.1.1 released with Qwen4 architecture support",
+      "summary_ja": "12/4 に正式版 v1.1.1（ビルド b12977 相当）が公開された。Alibaba が公開した Qwen4 系のモデル対応（PR #33626「model: qwen4」、ビルド b12969 から）を含む。現時点で公開されている Qwen4 は総 35B・アクティブ約 3B の MoE（Qwen4-35B-A3B）のみでスマホ向けではないが、今後小型版が出た場合はこのバージョン以降が必要になる。",
+      "summary_en": "Stable release v1.1.1 (equivalent to build b12977) shipped on Dec 4. It includes support for Alibaba's Qwen4 models (PR #33626, \"model: qwen4\", first in build b12969). The only Qwen4 model published so far is Qwen4-35B-A3B, a 35B-total / ~3B-active MoE that is not phone-class, but any smaller Qwen4 models will need this version or later.",
+      "tags": ["llama.cpp", "v1.1.1", "正式版", "新アーキテクチャ"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases"
+    },
+    {
+      "title": "llama.cpp b13001：Hexagon NPU の FlashAttention を最適化（#33741）",
+      "title_en": "llama.cpp b13001: FlashAttention optimizations for the Hexagon NPU backend (#33741)",
+      "summary_ja": "Snapdragon の Hexagon バックエンドで FlashAttention を高速化する変更。マスクされた 32×32 タイルを QK 積・softmax・出力更新で丸ごと飛ばすようにし、大きなマスクでも最適化経路から外れにくくした。Q8_0 の KV キャッシュの逆量子化と並べ替えを1パスに統合し、FP16 softmax の処理も改善。直前の行列積 quant scales 変更の追補も含む。リリースノートに速度の比較値は示されていない。",
+      "summary_en": "Speeds up FlashAttention in the Snapdragon Hexagon backend. Fully masked 32x32 tiles are now skipped in the QK product, softmax and output update, and large masks no longer push the kernel off its optimized path. Q8_0 KV-cache dequantization and interleaving are fused into a single pass, and the FP16 softmax is improved. It also includes a follow-up to the earlier matmul quant-scales change. No speed comparison is given in the release notes.",
+      "tags": ["llama.cpp", "b13001", "Hexagon", "Android/ARM", "FlashAttention"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13001"
+    }
+  ]
+}
