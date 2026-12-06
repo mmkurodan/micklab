@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-07",
+  "items": [
+    {
+      "title": "文書解析VLM「PaddleOCR-VL-1.8」（0.9B）の GGUF を mradermacher が公開",
+      "title_en": "mradermacher publishes GGUF quants of the 0.9B document-parsing VLM PaddleOCR-VL-1.8",
+      "summary_ja": "Baidu の PaddlePaddle が技術報告（arXiv 2612.04209、2026年12月2日投稿）で発表した文書解析モデル PaddleOCR-VL-1.8 の静的量子化 GGUF が登場。言語部は ERNIE-4.5-0.3B で、OmniDocBench v1.6 のスコアが前版 1.6 から向上したと報告されている。量子化は Q2_K〜Q8_0 と F16 で、llama.cpp の -hf 指定で読み込める。",
+      "summary_en": "Static GGUF quants of PaddleOCR-VL-1.8, the document-parsing model described in PaddlePaddle's technical report (arXiv 2612.04209, submitted Dec 2, 2026), are now on Hugging Face. Its language part is ERNIE-4.5-0.3B, and the report shows higher OmniDocBench v1.6 scores than version 1.6. Quants range from Q2_K to Q8_0 plus F16 and load in llama.cpp via -hf.",
+      "tags": ["0.9B", "VLM", "OCR", "Q4_K_M", "Q8_0", "mradermacher"],
+      "url": "https://huggingface.co/mradermacher/PaddleOCR-VL-1.8-GGUF"
+    },
+    {
+      "title": "llama.cpp b13032：Hexagon バックエンドの融合 MUL_MAT_NX が異なる量子化型の混在に対応（#33861）",
+      "title_en": "llama.cpp b13032: Hexagon backend's fused MUL_MAT_NX now handles mixed quantization types (#33861)",
+      "summary_ja": "Snapdragon NPU 向けの Hexagon バックエンドで、複数の行列積をまとめて処理する融合演算 MUL_MAT_NX が、量子化型の異なる重みが混ざったケースにも対応した。層ごとに量子化型が異なるモデルでも NPU 側の融合処理を使える範囲が広がる。",
+      "summary_en": "In the Hexagon backend for Snapdragon NPUs, the fused MUL_MAT_NX operation, which batches several matrix multiplications, now accepts weights with mixed quantization types. Models that use different quant types across tensors can rely on the NPU fused path more often.",
+      "tags": ["llama.cpp", "Hexagon", "NPU", "Android"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13032"
+    },
+    {
+      "title": "llama.cpp b13029：Vulkan バックエンドで MoltenVK 使用時に BDA を無効化（#33865）",
+      "title_en": "llama.cpp b13029: Vulkan backend disables BDA on MoltenVK (#33865)",
+      "summary_ja": "Vulkan バックエンドが、MoltenVK（Apple 環境で Vulkan を動かすレイヤー）上では buffer device address 機能を使わないように変更された。MoltenVK 経由で Vulkan を使う環境向けの互換性修正。",
+      "summary_en": "The Vulkan backend no longer uses the buffer device address feature when running on MoltenVK, the layer that provides Vulkan on Apple platforms. It is a compatibility fix for setups that use Vulkan through MoltenVK.",
+      "tags": ["llama.cpp", "Vulkan", "MoltenVK"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13029"
+    }
+  ]
+}

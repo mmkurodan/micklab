@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "days": [
+    {
+      "date": "2026-12-07",
+      "count": 3,
+      "headlines": [
+        "文書解析VLM「PaddleOCR-VL-1.8」（0.9B）の GGUF を mradermacher が公開",
+        "llama.cpp b13032：Hexagon バックエンドの融合 MUL_MAT_NX が異なる量子化型の混在に対応（#33861）",
+        "llama.cpp b13029：Vulkan バックエンドで MoltenVK 使用時に BDA を無効化（#33865）"
+      ],
+      "headlines_en": [
+        "mradermacher publishes GGUF quants of the 0.9B document-parsing VLM PaddleOCR-VL-1.8",
+        "llama.cpp b13032: Hexagon backend's fused MUL_MAT_NX now handles mixed quantization types (#33861)",
+        "llama.cpp b13029: Vulkan backend disables BDA on MoltenVK (#33865)"
+      ]
+    },
     {
       "date": "2026-12-06",
       "count": 3,
