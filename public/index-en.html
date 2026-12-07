@@ -102,13 +102,11 @@
     <!-- ── Latest GGUF Model News (updated daily) ── -->
     <!-- GGUF-NEWS:START -->
     <section class="cat" id="gguf-news">
-      <div class="cat-head"><h2>Latest GGUF Model News</h2><span class="count">3 items</span></div>
-      <p class="cat-sub">Updated 2026-12-07 (JST) · GGUF models up to 12B and llama.cpp updates</p>
+      <div class="cat-head"><h2>Latest GGUF Model News</h2><span class="count">0 items</span></div>
+      <p class="cat-sub">Updated 2026-12-08 (JST) · GGUF models up to 12B and llama.cpp updates</p>
       <div class="news-scroll" tabindex="0">
       <div class="apps news-list">
-        <div class="card news-item"><span class="badge">0.9B</span> <span class="badge">VLM</span> <span class="badge">OCR</span> <span class="badge">mmproj</span> <span class="badge">Q4_K_M</span> <span class="badge">Q6_K</span> <h3>GGUF of the 0.9B document-parsing VLM PaddleOCR-VL-1.8 is available with an mmproj file</h3><p>prithivMLmods has published GGUF files of PaddleOCR-VL-1.8, the document-parsing model described in PaddlePaddle&#x27;s technical report (arXiv 2612.04209, submitted Dec 2, 2026). Its language part is ERNIE-4.5-0.3B, and the report shows higher OmniDocBench v1.6 scores than version 1.6. Image input in llama.cpp needs the vision mmproj file (BF16) alongside the model, which this repo includes; quant repos without an mmproj cannot do OCR.</p><p class="news-src"><a href="https://huggingface.co/prithivMLmods/PaddleOCR-VL-1.8-GGUF" target="_blank" rel="noopener">Source: https://huggingface.co/prithivMLmods/PaddleOCR-VL-1.8-GGUF</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Hexagon</span> <span class="badge">NPU</span> <span class="badge">Android</span> <h3>llama.cpp b13032: Hexagon backend&#x27;s fused MUL_MAT_NX now handles mixed quantization types (#33861)</h3><p>In the Hexagon backend for Snapdragon NPUs, the fused MUL_MAT_NX operation, which batches several matrix multiplications, now accepts weights with mixed quantization types. Models that use different quant types across tensors can rely on the NPU fused path more often.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13032" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b13032</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Vulkan</span> <span class="badge">MoltenVK</span> <h3>llama.cpp b13029: Vulkan backend disables BDA on MoltenVK (#33865)</h3><p>The Vulkan backend no longer uses the buffer device address feature when running on MoltenVK, the layer that provides Vulkan on Apple platforms. It is a compatibility fix for setups that use Vulkan through MoltenVK.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13029" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b13029</a></p></div>
+        <div class="card news-item"><p>No notable new GGUF releases today.</p></div>
       </div>
       </div>
       <p class="cat-sub news-more" style="margin-top:14px"><a href="/gguf-news-en.html">See past news →</a></p>

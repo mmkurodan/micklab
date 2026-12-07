@@ -98,6 +98,12 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-12-08">
+      <div class="cat-head"><h2>2026-12-08</h2><span class="count">0 items</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><p>No notable new GGUF releases today.</p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-12-07">
       <div class="cat-head"><h2>2026-12-07</h2><span class="count">3 items</span></div>
       <div class="apps news-list">
@@ -129,13 +135,6 @@
         <div class="card news-item"><span class="badge">1B</span> <span class="badge">Embedding</span> <span class="badge">Q4_0</span> <span class="badge">Q8_0</span> <h3>GGUF of Mistral Multimodal Embed (Clipstral) 1B, an image/video/text embedding model, appears</h3><p>AtomicChat has converted Mistral AI&#x27;s ~1.2B multimodal embedding model (released Nov 30 under Apache-2.0; maps text, images and video clips into the same 1024-dim vectors) to GGUF, with Q2_K (about 0.47 GB), Q3_K, Q4_0 (about 0.70 GB) and Q8_0. Because it uses a custom architecture, the model card says native llama.cpp inference is unverified and recommends the bundled Python loader instead.</p><p class="news-src"><a href="https://huggingface.co/AtomicChat/Mistral-Multimodal-Embed-1B-GGUF" target="_blank" rel="noopener">Source: https://huggingface.co/AtomicChat/Mistral-Multimodal-Embed-1B-GGUF</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Vulkan</span> <span class="badge">MoE</span> <h3>llama.cpp b12930: Vulkan topk_moe now handles router bias (#32957)</h3><p>Build b12930, released Dec 2, updates the Vulkan backend&#x27;s MoE top-k selection (topk_moe) to handle bias-based routing instead of clamping. Vulkan is also a backend used for GPU inference on Android.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12930" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b12930</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">不具合修正</span> <span class="badge">BF16</span> <h3>llama.cpp b12934: reject BF16 inputs for ops without a BF16 kernel on CPU / CUDA (#33190)</h3><p>Build b12934, released Dec 3, changes supports_op in the CPU and CUDA backends to report BF16 inputs as unsupported for ops that lack a BF16 kernel, preventing such ops from being wrongly scheduled on those backends.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12934" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b12934</a></p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-12-03">
-      <div class="cat-head"><h2>2026-12-03</h2><span class="count">2 items</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><span class="badge">1.5B</span> <span class="badge">2.9B</span> <span class="badge">7.2B</span> <span class="badge">RWKV</span> <span class="badge">Q4_K_M</span> <span class="badge">Q6_K</span> <span class="badge">Q8_0</span> <h3>GGUFs of RWKV-7 &quot;G1m&quot; checkpoints (Nov 30) arrive in 1.5B / 2.9B / 7.2B sizes</h3><p>Following BlinkDL&#x27;s RWKV-7 G1m checkpoints dated 2026-11-30, shoumenchougou has published GGUFs for llama.cpp. Each size offers Q4_K_M, Q5_K_M, Q6_K, Q8_0 and FP16; Q4_K_M is about 0.95 GiB for 1.5B and 4.27 GiB for 7.2B. Context length is 65,536 tokens and the license is Apache-2.0. The GGUF pages describe it as a base model rather than an instruction-tuned assistant. A recent llama.cpp build that recognizes the rwkv7 architecture is required. A 13.3B variant also exists but is out of scope (over 12B).</p><p class="news-src"><a href="https://huggingface.co/shoumenchougou/RWKV7-G1m-1.5B-GGUF" target="_blank" rel="noopener">Source: https://huggingface.co/shoumenchougou/RWKV7-G1m-1.5B-GGUF</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">新アーキテクチャ</span> <span class="badge">Apertus</span> <span class="badge">8B</span> <h3>llama.cpp b12898: text support for Apertus v1.5 (#32880)</h3><p>Build b12898, released Dec 1, adds text generation support for Swiss AI&#x27;s Apertus v1.5 (8B / 70B). It adds vocabulary validation, a chat template and tool-call parsing, and the converter handles both the original checkpoint layout and the in-progress Transformers integration layout. Image and audio input were split into a separate PR for later.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12898" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b12898</a></p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->

@@ -98,6 +98,12 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-12-08">
+      <div class="cat-head"><h2>2026-12-08</h2><span class="count">0 件</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><p>目立った新着なし</p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-12-07">
       <div class="cat-head"><h2>2026-12-07</h2><span class="count">3 件</span></div>
       <div class="apps news-list">
@@ -129,13 +135,6 @@
         <div class="card news-item"><span class="badge">1B</span> <span class="badge">Embedding</span> <span class="badge">Q4_0</span> <span class="badge">Q8_0</span> <h3>Mistral の画像・動画・テキスト埋め込みモデル「Multimodal Embed（Clipstral）」1B の GGUF が登場</h3><p>Mistral AI が 11/30 に Apache-2.0 で公開した約1.2B のマルチモーダル埋め込みモデル（テキスト・画像・動画を同じ1024次元ベクトルに変換）を、AtomicChat が GGUF 化。Q2_K（約0.47GB）、Q3_K、Q4_0（約0.70GB）、Q8_0 を用意。ただし独自アーキテクチャのため、モデルカードでは llama.cpp でのネイティブ実行は未検証とされ、同梱の Python ローダーでの利用を案内している。</p><p class="news-src"><a href="https://huggingface.co/AtomicChat/Mistral-Multimodal-Embed-1B-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/AtomicChat/Mistral-Multimodal-Embed-1B-GGUF</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Vulkan</span> <span class="badge">MoE</span> <h3>llama.cpp b12930：Vulkan の topk_moe が MoE ルーターのバイアスに対応（#32957）</h3><p>12/2 公開のビルド b12930 で、Vulkan バックエンドの MoE 用 top-k 選択処理が、値のクランプではなくバイアス付きのルーティングを扱えるように更新された。Vulkan は Android の GPU 推論でも使われるバックエンド。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12930" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12930</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">不具合修正</span> <span class="badge">BF16</span> <h3>llama.cpp b12934：BF16 カーネルの無い演算で BF16 入力を受け付けないよう修正（CPU / CUDA、#33190）</h3><p>12/3 公開のビルド b12934 で、CPU と CUDA バックエンドの対応判定（supports_op）が、BF16 用の実装を持たない演算に BF16 入力が来た場合は「非対応」と返すよう修正された。対応外の演算が誤って割り当てられるのを防ぐ不具合修正。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12934" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12934</a></p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-12-03">
-      <div class="cat-head"><h2>2026-12-03</h2><span class="count">2 件</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><span class="badge">1.5B</span> <span class="badge">2.9B</span> <span class="badge">7.2B</span> <span class="badge">RWKV</span> <span class="badge">Q4_K_M</span> <span class="badge">Q6_K</span> <span class="badge">Q8_0</span> <h3>RNN 系モデル RWKV-7 の新チェックポイント「G1m」（11/30）の GGUF が 1.5B / 2.9B / 7.2B で登場</h3><p>BlinkDL の RWKV-7 G1 系列で 2026-11-30 付けの G1m チェックポイントが出たのに合わせ、shoumenchougou が llama.cpp 向け GGUF を公開。各サイズとも Q4_K_M、Q5_K_M、Q6_K、Q8_0、FP16 を用意し、Q4_K_M は 1.5B が約0.95GiB、7.2B が約4.27GiB。コンテキスト長は 65,536 トークンで、ライセンスは Apache-2.0。GGUF ページでは指示追従の調整を受けていないベースモデル扱いと説明されている。rwkv7 アーキテクチャを認識する新しめの llama.cpp が必要。13.3B 版もあるが 12B 超のため対象外。</p><p class="news-src"><a href="https://huggingface.co/shoumenchougou/RWKV7-G1m-1.5B-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/shoumenchougou/RWKV7-G1m-1.5B-GGUF</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">新アーキテクチャ</span> <span class="badge">Apertus</span> <span class="badge">8B</span> <h3>llama.cpp b12898：スイス発のオープンモデル Apertus v1.5 のテキスト推論に対応（#32880）</h3><p>12/1 公開のビルド b12898 で、Swiss AI の Apertus v1.5（8B / 70B）のテキスト生成に対応。語彙の検証、チャットテンプレートとツール呼び出しの解析を追加し、変換スクリプトは元のチェックポイント形式と Transformers 統合版の形式の両方を扱える。画像・音声入力は別 PR に分けて後日対応の予定。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12898" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b12898</a></p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->
