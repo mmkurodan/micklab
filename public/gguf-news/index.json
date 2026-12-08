@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "days": [
+    {
+      "date": "2026-12-09",
+      "count": 1,
+      "headlines": [
+        "OpenBMB の 2.5B モデル MiniCPM5-2B に第三者の混合量子化 GGUF が公開"
+      ],
+      "headlines_en": [
+        "Third-party mixed-quantization GGUFs of OpenBMB's 2.5B MiniCPM5-2B published"
+      ]
+    },
     {
       "date": "2026-12-08",
       "count": 0,

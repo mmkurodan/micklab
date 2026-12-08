@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-09",
+  "items": [
+    {
+      "title": "OpenBMB の 2.5B モデル MiniCPM5-2B に第三者の混合量子化 GGUF が公開",
+      "title_en": "Third-party mixed-quantization GGUFs of OpenBMB's 2.5B MiniCPM5-2B published",
+      "summary_ja": "Xylolabs が openbmb/MiniCPM5-2B（総パラメータ約2.5B、Llama 系アーキテクチャ、Apache-2.0）を変換・量子化した GGUF を公開。カード上の初回公開と更新はいずれも 2026-12-07。独自の MIX 系量子化（Q6_K〜Q2_K、IQ4/IQ3 系）と Q8_0・BF16、imatrix を同梱し、llama.cpp b12847 以降を指定。llama.cpp 既定の min_p=0.05 は繰り返しの原因になり得るとして min_p=0.0 を推奨している。公式の openbmb/MiniCPM5-2B-GGUF とは別の第三者リポジトリ。",
+      "summary_en": "Xylolabs converted and quantized openbmb/MiniCPM5-2B (about 2.5B total parameters, Llama-style architecture, Apache-2.0) into GGUF; the card dates both the initial release and an update to 2026-12-07. It ships custom MIX quants (Q6_K down to Q2_K, plus IQ4/IQ3 variants), Q8_0, BF16 and an imatrix, and asks for llama.cpp b12847 or newer. It recommends min_p=0.0 because llama.cpp's default 0.05 can cause repetition. This is a third-party repo, separate from the official openbmb/MiniCPM5-2B-GGUF.",
+      "tags": ["2.5B", "Q4_K_M", "IQ4_XS", "Q8_0", "MiniCPM"],
+      "url": "https://huggingface.co/Xylolabs/MiniCPM5-2B-GGUF"
+    }
+  ]
+}
