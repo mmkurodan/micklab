@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-10",
+  "items": [
+    {
+      "title": "Krummholz AI が画像対応の 4B モデル「Atlantic Lite 4B 1.0」を GGUF で公開（12/7）",
+      "title_en": "Krummholz AI releases the 4B vision-capable Atlantic Lite 4B 1.0 as GGUF (Dec 7)",
+      "summary_ja": "Krummholz AI が Apache 2.0 のオープンウェイトモデル Atlantic Lite 4B 1.0 を2026年12月7日に公開し、公式リポジトリで GGUF を配布している。総パラメータ数は約4.5B（テキスト部約4.2B＋画像部約0.33B）で、アーキテクチャは qwen35。量子化は Q4_K_M（2.74GB、スマホ・ノートPC向け）、Q5_K_M、BF16 があり、画像入力には同梱の mmproj（f16）を --mmproj で指定する。思考モードは既定でオンで、リクエスト単位で無効化できる。従来の v8 / v8.1 系リポジトリはこの 1.0 に置き換えられ、サポート終了となった。",
+      "summary_en": "Krummholz AI released Atlantic Lite 4B 1.0, an Apache 2.0 open-weight model, on Dec 7, 2026, and distributes GGUF files in its official repo. It has about 4.5B parameters in total (about 4.2B text plus 0.33B vision) on the qwen35 architecture. Quants are Q4_K_M (2.74 GB, aimed at phones and laptops), Q5_K_M and BF16; image input needs the bundled f16 mmproj passed with --mmproj. Thinking is on by default and can be turned off per request. The earlier v8 and v8.1 repos are superseded by 1.0 and no longer supported.",
+      "tags": [
+        "4B",
+        "VLM",
+        "mmproj",
+        "Q4_K_M",
+        "Q5_K_M",
+        "Apache-2.0"
+      ],
+      "url": "https://huggingface.co/krummholz-ai/Atlantic-Lite-4B-1.0"
+    },
+    {
+      "title": "llama.cpp b13107：Vulkan の行列ベクトル積を最適化し、Mali GPU ではデコードが約17〜22%高速化（#33704）",
+      "title_en": "llama.cpp b13107: Vulkan mat-vec optimization speeds up decoding on Mali GPUs by about 17-22% (#33704)",
+      "summary_ja": "Vulkan バックエンドの mul_mat_vec で、量子化重みの展開（dequantize）を行ごとに1回だけ行うよう変更し、Arm Mali では MMVQ よりこの展開経路を優先するようにした。リリースノートでは、Mali-G720 上で Qwen3.6-35B-A3B（Q4_0）のバッチサイズ1〜4のデコードが約17〜22%速くなったと報告されている。Mali GPU を積んだ Android 端末で Vulkan を使う場合の生成速度改善が期待できる。",
+      "summary_en": "In the Vulkan backend's mul_mat_vec, quantized weights are now dequantized once per row, and Arm Mali GPUs prefer this dequant path over MMVQ. The release notes report about 17-22% faster decoding at batch sizes 1-4 for Qwen3.6-35B-A3B (Q4_0) on a Mali-G720. Android devices with Mali GPUs using Vulkan should see faster token generation.",
+      "tags": [
+        "llama.cpp",
+        "Vulkan",
+        "Mali",
+        "Android"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13107"
+    },
+    {
+      "title": "llama.cpp b13097：Vulkan バックエンドが PowerVR GPU に初期対応（#32400）",
+      "title_en": "llama.cpp b13097: Vulkan backend adds initial support for PowerVR GPUs (#32400)",
+      "summary_ja": "Imagination の PowerVR GPU で Vulkan バックエンドを実験的に使えるようにする変更が入った。一部の f16 FlashAttention シェーダーが 128 に対応しないため Imagination 端末ではサブグループサイズを 64 に固定し、完全対応までは CONCAT 演算と非同期サブミットを無効にしている。PowerVR を搭載した一部の Android 端末などで GPU オフロードの選択肢が広がる。",
+      "summary_en": "The Vulkan backend gains experimental support for Imagination PowerVR GPUs. Because some f16 FlashAttention shaders do not support a subgroup size of 128, Imagination devices are forced to 64, and the CONCAT op and asynchronous submission are disabled on PowerVR until fully supported. This opens GPU offload on some PowerVR-based devices, including some Android phones.",
+      "tags": [
+        "llama.cpp",
+        "Vulkan",
+        "PowerVR",
+        "Android"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13097"
+    }
+  ]
+}

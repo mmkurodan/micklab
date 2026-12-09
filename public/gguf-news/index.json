@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "days": [
+    {
+      "date": "2026-12-10",
+      "count": 3,
+      "headlines": [
+        "Krummholz AI が画像対応の 4B モデル「Atlantic Lite 4B 1.0」を GGUF で公開（12/7）",
+        "llama.cpp b13107：Vulkan の行列ベクトル積を最適化し、Mali GPU ではデコードが約17〜22%高速化（#33704）",
+        "llama.cpp b13097：Vulkan バックエンドが PowerVR GPU に初期対応（#32400）"
+      ],
+      "headlines_en": [
+        "Krummholz AI releases the 4B vision-capable Atlantic Lite 4B 1.0 as GGUF (Dec 7)",
+        "llama.cpp b13107: Vulkan mat-vec optimization speeds up decoding on Mali GPUs by about 17-22% (#33704)",
+        "llama.cpp b13097: Vulkan backend adds initial support for PowerVR GPUs (#32400)"
+      ]
+    },
     {
       "date": "2026-12-09",
       "count": 1,
