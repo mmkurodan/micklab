@@ -98,6 +98,12 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-12-11">
+      <div class="cat-head"><h2>2026-12-11</h2><span class="count">1 件</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><span class="badge">8B（実効4.5B）</span> <span class="badge">VLM</span> <span class="badge">音声入力</span> <span class="badge">mmproj</span> <span class="badge">UD-Q4_K_XL</span> <span class="badge">医療</span> <h3>Google の医療向け端末モデル「MedGemma 2 E4B」（総約8B）の GGUF を Unsloth が公開（12/3 発表）</h3><p>Google は2026年12月3日、医療向けオープンモデル MedGemma 2 を発表した。スマホ・タブレット・ノートPCでのオフライン利用を想定した E4B（実効約4.5B、埋め込み込みの総数は約8B）と、サーバー向けの 26B MoE の2種類がある。Unsloth は E4B の GGUF（unsloth/medgemma-2-E4B-it-GGUF）を用意しており、推奨量子化 UD-Q4_K_XL は約5.1GB。テキスト・画像・音声入力に対応し、画像や音声は mmproj を使って llama-mtmd-cli で扱える。思考モードは既定でオンで、chat-template-kwargs で無効化する。元モデルの利用には Google の規約への同意が必要。</p><p class="news-src"><a href="https://unsloth.ai/docs/models/medgemma-2" target="_blank" rel="noopener">出典: https://unsloth.ai/docs/models/medgemma-2</a></p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-12-10">
       <div class="cat-head"><h2>2026-12-10</h2><span class="count">3 件</span></div>
       <div class="apps news-list">
@@ -124,14 +130,6 @@
         <div class="card news-item"><span class="badge">0.9B</span> <span class="badge">VLM</span> <span class="badge">OCR</span> <span class="badge">mmproj</span> <span class="badge">Q4_K_M</span> <span class="badge">Q6_K</span> <h3>文書解析VLM「PaddleOCR-VL-1.8」（0.9B）の GGUF が mmproj 付きで登場</h3><p>PaddlePaddle が技術報告（arXiv 2612.04209、2026年12月2日投稿）で発表した文書解析モデル PaddleOCR-VL-1.8 の GGUF を prithivMLmods が公開。言語部は ERNIE-4.5-0.3B で、OmniDocBench v1.6 のスコアが前版 1.6 から向上したと報告されている。llama.cpp で画像を読ませるには本体に加えて画像用の mmproj ファイル（BF16）が必要で、このリポジトリには同梱されている。mmproj の無い量子化版では OCR に使えない点に注意。</p><p class="news-src"><a href="https://huggingface.co/prithivMLmods/PaddleOCR-VL-1.8-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/prithivMLmods/PaddleOCR-VL-1.8-GGUF</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Hexagon</span> <span class="badge">NPU</span> <span class="badge">Android</span> <h3>llama.cpp b13032：Hexagon バックエンドの融合 MUL_MAT_NX が異なる量子化型の混在に対応（#33861）</h3><p>Snapdragon NPU 向けの Hexagon バックエンドで、複数の行列積をまとめて処理する融合演算 MUL_MAT_NX が、量子化型の異なる重みが混ざったケースにも対応した。層ごとに量子化型が異なるモデルでも NPU 側の融合処理を使える範囲が広がる。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13032" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13032</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Vulkan</span> <span class="badge">MoltenVK</span> <h3>llama.cpp b13029：Vulkan バックエンドで MoltenVK 使用時に BDA を無効化（#33865）</h3><p>Vulkan バックエンドが、MoltenVK（Apple 環境で Vulkan を動かすレイヤー）上では buffer device address 機能を使わないように変更された。MoltenVK 経由で Vulkan を使う環境向けの互換性修正。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13029" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13029</a></p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-12-06">
-      <div class="cat-head"><h2>2026-12-06</h2><span class="count">3 件</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><span class="badge">0.85B / 0.49B</span> <span class="badge">Vision</span> <span class="badge">Q4_0</span> <span class="badge">Q8</span> <span class="badge">Apache-2.0</span> <h3>Tether の QVAC がスマホ向け画像対応モデル「VisionPsy2」850M / 490M の GGUF を公開</h3><p>12/3 公開の 1B 未満の視覚言語モデル。VisionPsy2-850M は Qwen3.5-0.8B の構成をそのまま使い、490M は層数・MLP 幅・語彙を削って約 44% 小さくしたもの。safetensors と GGUF（Q4／Q8）で配布され、ライセンスは Apache 2.0（発表文には研究・教育目的との記述もあるため、利用前にモデルカードの確認を推奨）。開発元は Galaxy S26+ などで llama.cpp（Q4_0）を使った実測値を示しており、850M の初回トークンまで約 2.1 秒、ピークメモリ約 1.2GB としている。</p><p class="news-src"><a href="https://huggingface.co/blog/qvac/visionpsy2-blog" target="_blank" rel="noopener">出典: https://huggingface.co/blog/qvac/visionpsy2-blog</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">v1.1.1</span> <span class="badge">正式版</span> <span class="badge">新アーキテクチャ</span> <h3>llama.cpp v1.1.1 正式リリース：Qwen4 アーキテクチャに対応</h3><p>12/4 に正式版 v1.1.1（ビルド b12977 相当）が公開された。Alibaba が公開した Qwen4 系のモデル対応（PR #33626「model: qwen4」、ビルド b12969 から）を含む。現時点で公開されている Qwen4 は総 35B・アクティブ約 3B の MoE（Qwen4-35B-A3B）のみでスマホ向けではないが、今後小型版が出た場合はこのバージョン以降が必要になる。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">b13001</span> <span class="badge">Hexagon</span> <span class="badge">Android/ARM</span> <span class="badge">FlashAttention</span> <h3>llama.cpp b13001：Hexagon NPU の FlashAttention を最適化（#33741）</h3><p>Snapdragon の Hexagon バックエンドで FlashAttention を高速化する変更。マスクされた 32×32 タイルを QK 積・softmax・出力更新で丸ごと飛ばすようにし、大きなマスクでも最適化経路から外れにくくした。Q8_0 の KV キャッシュの逆量子化と並べ替えを1パスに統合し、FP16 softmax の処理も改善。直前の行列積 quant scales 変更の追補も含む。リリースノートに速度の比較値は示されていない。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13001" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13001</a></p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->

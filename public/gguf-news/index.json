@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "days": [
+    {
+      "date": "2026-12-11",
+      "count": 1,
+      "headlines": [
+        "Google の医療向け端末モデル「MedGemma 2 E4B」（総約8B）の GGUF を Unsloth が公開（12/3 発表）"
+      ],
+      "headlines_en": [
+        "Unsloth publishes GGUF of Google's on-device medical model MedGemma 2 E4B (~8B total; announced Dec 3)"
+      ]
+    },
     {
       "date": "2026-12-10",
       "count": 3,

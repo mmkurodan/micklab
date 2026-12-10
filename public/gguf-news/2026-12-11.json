@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "items": [
+    {
+      "title": "Google の医療向け端末モデル「MedGemma 2 E4B」（総約8B）の GGUF を Unsloth が公開（12/3 発表）",
+      "title_en": "Unsloth publishes GGUF of Google's on-device medical model MedGemma 2 E4B (~8B total; announced Dec 3)",
+      "summary_ja": "Google は2026年12月3日、医療向けオープンモデル MedGemma 2 を発表した。スマホ・タブレット・ノートPCでのオフライン利用を想定した E4B（実効約4.5B、埋め込み込みの総数は約8B）と、サーバー向けの 26B MoE の2種類がある。Unsloth は E4B の GGUF（unsloth/medgemma-2-E4B-it-GGUF）を用意しており、推奨量子化 UD-Q4_K_XL は約5.1GB。テキスト・画像・音声入力に対応し、画像や音声は mmproj を使って llama-mtmd-cli で扱える。思考モードは既定でオンで、chat-template-kwargs で無効化する。元モデルの利用には Google の規約への同意が必要。",
+      "summary_en": "Google announced MedGemma 2, an open model family for healthcare, on Dec 3, 2026. It comes in two versions: E4B (about 4.5B effective, roughly 8B in total with per-layer embeddings), built for offline use on phones, tablets and laptops, and a 26B MoE version for servers. Unsloth has published an E4B GGUF (unsloth/medgemma-2-E4B-it-GGUF). Its recommended quant, UD-Q4_K_XL, is about 5.1 GB. The model takes text, image and audio input; image and audio work through llama-mtmd-cli with the mmproj file. Thinking is on by default and can be switched off with chat-template-kwargs. Using the original weights requires accepting Google's terms.",
+      "tags": ["8B（実効4.5B）", "VLM", "音声入力", "mmproj", "UD-Q4_K_XL", "医療"],
+      "url": "https://unsloth.ai/docs/models/medgemma-2"
+    }
+  ]
+}
