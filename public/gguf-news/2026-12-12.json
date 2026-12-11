@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-12",
+  "items": [
+    {
+      "title": "Nanbeige が 3B 級の新モデル「Nanbeige4.3-3B」を公開、公式 GGUF も同時提供（12/10）",
+      "title_en": "Nanbeige releases the 3B-class Nanbeige4.3-3B with official GGUF builds (Dec 10)",
+      "summary_ja": "Nanbeige4.3-3B が2026年12月10日に公開された。埋め込みを除くパラメータは約3B（総数は約4B）。公式リポジトリ Nanbeige/Nanbeige4.3-3B-GGUF では BF16・Q8_0・Q6_K・Q4_K_M を提供しており、Q4_K_M は約2.6GiB で、8GB 端末や長いコンテキストでの利用向けとされている。最大コンテキストは 512K トークン。思考モードは既定でオンで、enable_thinking で切り替えられる。ツール呼び出しにも対応し、llama.cpp で動かせる。ライセンスは Apache-2.0。",
+      "summary_en": "Nanbeige4.3-3B was released on Dec 10, 2026. It has about 3B non-embedding parameters (roughly 4B in total). The official Nanbeige/Nanbeige4.3-3B-GGUF repo offers BF16, Q8_0, Q6_K and Q4_K_M. Q4_K_M is about 2.6 GiB and is suggested for 8 GB devices or long contexts. Context goes up to 512K tokens. Thinking is on by default and can be toggled with enable_thinking, and the model supports tool calling. It runs on llama.cpp and is licensed under Apache-2.0.",
+      "tags": ["3B（総約4B）", "Q4_K_M", "Q6_K", "Q8_0", "512K", "思考モード", "Apache-2.0"],
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF"
+    },
+    {
+      "title": "llama.cpp b13190：Cohere の音声認識モデル Transcribe 2.0（2B / nano 450M）に対応、ggml-org が GGUF を公開（#34034）",
+      "title_en": "llama.cpp b13190 adds Cohere Transcribe 2.0 speech recognition (2B / 450M nano); ggml-org publishes GGUFs (#34034)",
+      "summary_ja": "Cohere が12月7日に発表したオープンな音声認識モデル Transcribe 2（2B）と Nano（450M）に、llama.cpp が b13190 で対応した。エンコーダ・デコーダ型の新アーキテクチャを追加し、mtmd と llama-server の両方で使える。ggml-org は cohere-transcribe-2.0-GGUF と cohere-transcribe-2.0-nano-GGUF を公開しており、Q4_K_M・Q8_0・BF16 と mmproj ファイルを含む。llama-server の /v1/audio/transcriptions で文字起こしでき、language を空にすると言語を自動判定する。対応は14言語で、単語単位のタイムスタンプには対応していない。ライセンスは Apache-2.0。",
+      "summary_en": "llama.cpp b13190 adds support for Cohere's open speech recognition models announced on Dec 7: Transcribe 2 (2B) and Nano (450M). The new encoder-decoder architecture works in both mtmd and llama-server. ggml-org has published cohere-transcribe-2.0-GGUF and cohere-transcribe-2.0-nano-GGUF with Q4_K_M, Q8_0, BF16 and the mmproj file. Transcription runs through llama-server's /v1/audio/transcriptions endpoint, and leaving language empty enables auto-detection. It covers 14 languages; word-level timestamps are not supported. License: Apache-2.0.",
+      "tags": ["2B / 450M", "音声認識", "新アーキテクチャ", "mmproj", "Q4_K_M", "Q8_0"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13190"
+    },
+    {
+      "title": "llama.cpp b13186：Hexagon NPU バックエンドが IQ4_XS 量子化に対応（#34280）",
+      "title_en": "llama.cpp b13186: Hexagon NPU backend gains IQ4_XS support (#34280)",
+      "summary_ja": "12月10日の b13186 で、Snapdragon の Hexagon NPU 向け ggml-hexagon バックエンドが IQ4_XS 形式の重みを扱えるようになった。HVX と HMX の行列積経路に IQ4_XS を追加している。同じビルドには、Hexagon の逆量子化処理でスケール値の読み込みをベクトル化する最適化（#34257）も入っている。",
+      "summary_en": "In b13186 (Dec 10), the ggml-hexagon backend for Snapdragon's Hexagon NPU can now handle IQ4_XS weights, added to both the HVX and HMX matmul paths. The same build also vectorizes scale loads in the Hexagon dequantization helpers (#34257).",
+      "tags": ["Hexagon", "NPU", "IQ4_XS", "Snapdragon"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13186"
+    },
+    {
+      "title": "llama.cpp：OpenCL バックエンドで Adreno 740 のデコードが約6分の1に落ちていた性能低下を修正（#34339、master）",
+      "title_en": "llama.cpp: OpenCL fix for a ~6x decode slowdown on Adreno 740 (#34339, master)",
+      "summary_ja": "以前の変更（#32251）で、コピー処理が要素ごとに64ビットの除算を行うようになった。Adreno 740（Snapdragon 8 Gen 2 系）ではこの除算がエミュレーションで処理されるため、デコード速度が大きく落ちていた。修正版では、添字の計算を作業項目ごとに1回だけにし、可能な場合は32ビットで計算する。Qwen3-4B Q4_0 では、生成が 1.8 から 11.2 t/s に、pp128 が 28 から 40 t/s に戻った。Adreno 850 と 619 の性能は変わらない。12月11日に master へ統合されたが、b13190 には含まれていない。",
+      "summary_en": "An earlier change (#32251) made the copy kernels do a 64-bit division for every element. The Adreno 740 (Snapdragon 8 Gen 2 class) emulates that division, so decoding slowed down sharply. The fix computes the index once per work item, using 32-bit math when possible. On Qwen3-4B Q4_0, generation recovers from 1.8 to 11.2 t/s and pp128 from 28 to 40 t/s. Adreno 850 and 619 are unchanged. The fix was merged to master on Dec 11 and is not in b13190.",
+      "tags": ["OpenCL", "Adreno", "Android", "性能修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34339"
+    }
+  ]
+}
