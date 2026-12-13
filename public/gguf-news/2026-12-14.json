@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-14",
+  "items": [
+    {
+      "title": "北京大学 MSALab の画素レベル VLM「SAMTok-v2」に 0.8B〜4B の GGUF 版が公開（mradermacher・prithivMLmods）",
+      "title_en": "GGUF builds (0.8B–4B) appear for SAMTok-v2, PKU MSALab's pixel-level VLM (mradermacher, prithivMLmods)",
+      "summary_ja": "SAMTok-v2 は Qwen3.5 をベースに、物体マスクを2つの離散トークンとして文章中に出力する画像言語モデル（論文 arXiv 2612.14240、12月公開）。mradermacher が 0.8B／2B／4B、prithivMLmods が 2B／4B の GGUF を mmproj（ビジョン用プロジェクタ）付きで公開し、Q4_K_M など幅広い量子化が選べる。ただしマスクを画像に戻す処理やマスク・領域入力には別配布の SAM 2.1 ベースのトークナイザー（SAMTok-v2-Tokenizer）が必要で、GGUF 単体で使えるのは通常の画像質問応答などに限られる見込み。",
+      "summary_en": "SAMTok-v2 is a Qwen3.5-based vision-language model that emits object masks as two discrete tokens in its text output (paper arXiv 2612.14240, released in December). mradermacher has published 0.8B/2B/4B GGUFs and prithivMLmods 2B/4B GGUFs, both with mmproj vision projectors and a wide range of quants such as Q4_K_M. Turning mask tokens back into pixels, or giving mask/region prompts, needs the separately distributed SAM 2.1-based SAMTok-v2-Tokenizer, so the GGUF alone is likely limited to ordinary image Q&A.",
+      "tags": ["0.8B", "2B", "4B", "Vision", "Q4_K_M", "Q8_0", "mmproj"],
+      "url": "https://huggingface.co/mradermacher/SAMTok-v2-4B-GGUF"
+    }
+  ]
+}

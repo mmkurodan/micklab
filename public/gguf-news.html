@@ -98,6 +98,12 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-12-14">
+      <div class="cat-head"><h2>2026-12-14</h2><span class="count">1 件</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><span class="badge">0.8B</span> <span class="badge">2B</span> <span class="badge">4B</span> <span class="badge">Vision</span> <span class="badge">Q4_K_M</span> <span class="badge">Q8_0</span> <span class="badge">mmproj</span> <h3>北京大学 MSALab の画素レベル VLM「SAMTok-v2」に 0.8B〜4B の GGUF 版が公開（mradermacher・prithivMLmods）</h3><p>SAMTok-v2 は Qwen3.5 をベースに、物体マスクを2つの離散トークンとして文章中に出力する画像言語モデル（論文 arXiv 2612.14240、12月公開）。mradermacher が 0.8B／2B／4B、prithivMLmods が 2B／4B の GGUF を mmproj（ビジョン用プロジェクタ）付きで公開し、Q4_K_M など幅広い量子化が選べる。ただしマスクを画像に戻す処理やマスク・領域入力には別配布の SAM 2.1 ベースのトークナイザー（SAMTok-v2-Tokenizer）が必要で、GGUF 単体で使えるのは通常の画像質問応答などに限られる見込み。</p><p class="news-src"><a href="https://huggingface.co/mradermacher/SAMTok-v2-4B-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/mradermacher/SAMTok-v2-4B-GGUF</a></p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-12-13">
       <div class="cat-head"><h2>2026-12-13</h2><span class="count">0 件</span></div>
       <div class="apps news-list">
@@ -125,12 +131,6 @@
         <div class="card news-item"><span class="badge">4B</span> <span class="badge">VLM</span> <span class="badge">mmproj</span> <span class="badge">Q4_K_M</span> <span class="badge">Q5_K_M</span> <span class="badge">Apache-2.0</span> <h3>Krummholz AI が画像対応の 4B モデル「Atlantic Lite 4B 1.0」を GGUF で公開（12/7）</h3><p>Krummholz AI が Apache 2.0 のオープンウェイトモデル Atlantic Lite 4B 1.0 を2026年12月7日に公開し、公式リポジトリで GGUF を配布している。総パラメータ数は約4.5B（テキスト部約4.2B＋画像部約0.33B）で、アーキテクチャは qwen35。量子化は Q4_K_M（2.74GB、スマホ・ノートPC向け）、Q5_K_M、BF16 があり、画像入力には同梱の mmproj（f16）を --mmproj で指定する。思考モードは既定でオンで、リクエスト単位で無効化できる。従来の v8 / v8.1 系リポジトリはこの 1.0 に置き換えられ、サポート終了となった。</p><p class="news-src"><a href="https://huggingface.co/krummholz-ai/Atlantic-Lite-4B-1.0" target="_blank" rel="noopener">出典: https://huggingface.co/krummholz-ai/Atlantic-Lite-4B-1.0</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Vulkan</span> <span class="badge">Mali</span> <span class="badge">Android</span> <h3>llama.cpp b13107：Vulkan の行列ベクトル積を最適化し、Mali GPU ではデコードが約17〜22%高速化（#33704）</h3><p>Vulkan バックエンドの mul_mat_vec で、量子化重みの展開（dequantize）を行ごとに1回だけ行うよう変更し、Arm Mali では MMVQ よりこの展開経路を優先するようにした。リリースノートでは、Mali-G720 上で Qwen3.6-35B-A3B（Q4_0）のバッチサイズ1〜4のデコードが約17〜22%速くなったと報告されている。Mali GPU を積んだ Android 端末で Vulkan を使う場合の生成速度改善が期待できる。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13107" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13107</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Vulkan</span> <span class="badge">PowerVR</span> <span class="badge">Android</span> <h3>llama.cpp b13097：Vulkan バックエンドが PowerVR GPU に初期対応（#32400）</h3><p>Imagination の PowerVR GPU で Vulkan バックエンドを実験的に使えるようにする変更が入った。一部の f16 FlashAttention シェーダーが 128 に対応しないため Imagination 端末ではサブグループサイズを 64 に固定し、完全対応までは CONCAT 演算と非同期サブミットを無効にしている。PowerVR を搭載した一部の Android 端末などで GPU オフロードの選択肢が広がる。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13097" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13097</a></p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-12-09">
-      <div class="cat-head"><h2>2026-12-09</h2><span class="count">1 件</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><span class="badge">2.5B</span> <span class="badge">Q4_K_M</span> <span class="badge">IQ4_XS</span> <span class="badge">Q8_0</span> <span class="badge">MiniCPM</span> <h3>OpenBMB の 2.5B モデル MiniCPM5-2B に第三者の混合量子化 GGUF が公開</h3><p>Xylolabs が openbmb/MiniCPM5-2B（総パラメータ約2.5B、Llama 系アーキテクチャ、Apache-2.0）を変換・量子化した GGUF を公開。カード上の初回公開と更新はいずれも 2026-12-07。独自の MIX 系量子化（Q6_K〜Q2_K、IQ4/IQ3 系）と Q8_0・BF16、imatrix を同梱し、llama.cpp b12847 以降を指定。llama.cpp 既定の min_p=0.05 は繰り返しの原因になり得るとして min_p=0.0 を推奨している。公式の openbmb/MiniCPM5-2B-GGUF とは別の第三者リポジトリ。</p><p class="news-src"><a href="https://huggingface.co/Xylolabs/MiniCPM5-2B-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/Xylolabs/MiniCPM5-2B-GGUF</a></p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->
