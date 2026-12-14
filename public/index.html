@@ -102,11 +102,12 @@
     <!-- ── GGUF モデル最新情報（毎日自動更新） ── -->
     <!-- GGUF-NEWS:START -->
     <section class="cat" id="gguf-news">
-      <div class="cat-head"><h2>GGUF モデル最新情報</h2><span class="count">1 件</span></div>
-      <p class="cat-sub">更新日: 2026-12-14（日本時間）· 12B 以下の GGUF モデルと llama.cpp の更新</p>
+      <div class="cat-head"><h2>GGUF モデル最新情報</h2><span class="count">2 件</span></div>
+      <p class="cat-sub">更新日: 2026-12-15（日本時間）· 12B 以下の GGUF モデルと llama.cpp の更新</p>
       <div class="news-scroll" tabindex="0">
       <div class="apps news-list">
-        <div class="card news-item"><span class="badge">0.8B</span> <span class="badge">2B</span> <span class="badge">4B</span> <span class="badge">Vision</span> <span class="badge">Q4_K_M</span> <span class="badge">Q8_0</span> <span class="badge">mmproj</span> <h3>北京大学 MSALab の画素レベル VLM「SAMTok-v2」に 0.8B〜4B の GGUF 版が公開（mradermacher・prithivMLmods）</h3><p>SAMTok-v2 は Qwen3.5 をベースに、物体マスクを2つの離散トークンとして文章中に出力する画像言語モデル（論文 arXiv 2612.14240、12月公開）。mradermacher が 0.8B／2B／4B、prithivMLmods が 2B／4B の GGUF を mmproj（ビジョン用プロジェクタ）付きで公開し、Q4_K_M など幅広い量子化が選べる。ただしマスクを画像に戻す処理やマスク・領域入力には別配布の SAM 2.1 ベースのトークナイザー（SAMTok-v2-Tokenizer）が必要で、GGUF 単体で使えるのは通常の画像質問応答などに限られる見込み。</p><p class="news-src"><a href="https://huggingface.co/mradermacher/SAMTok-v2-4B-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/mradermacher/SAMTok-v2-4B-GGUF</a></p></div>
+        <div class="card news-item"><span class="badge">Hexagon</span> <span class="badge">NPU</span> <span class="badge">HVX</span> <span class="badge">FlashAttention</span> <span class="badge">Q8_0</span> <span class="badge">Snapdragon</span> <h3>llama.cpp b13264：Hexagon NPU バックエンドの FlashAttention と行列積を HVX で高速化（#34650）</h3><p>12月14日のプレリリース b13264 で、Snapdragon 向け ggml-hexagon バックエンドの HVX 経路が最適化された。タイル化行列積に重みの1次元パック DMA を追加し、FlashAttention では GQA の複数ヘッド同時処理と、Q8_0 の K キャッシュに対するネイティブ INT8 演算を使うようになった。W8A8 の重み再スケーリングも並列分割される。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13264" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13264</a></p></div>
+        <div class="card news-item"><span class="badge">Vulkan</span> <span class="badge">Shaderc</span> <span class="badge">SPIR-V</span> <span class="badge">ビルド</span> <h3>llama.cpp b13265：Vulkan シェーダーを Shaderc で必要時にコンパイルする方式へ変更（#33639）</h3><p>12月14日の b13265 で、Vulkan バックエンドがビルド時に全シェーダーを事前生成するのをやめ、GLSL ソースを埋め込んで各バリアントを初回使用時に Shaderc でコンパイルする方式になった。生成した SPIR-V はパイプライン・デバイス間でキャッシュされる。固定版の Shaderc をソースからビルドする仕組みも加わった。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13265" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13265</a></p></div>
       </div>
       </div>
       <p class="cat-sub news-more" style="margin-top:14px"><a href="/gguf-news.html">過去の情報を見る →</a></p>

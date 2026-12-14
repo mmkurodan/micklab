@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    {
+      "title": "llama.cpp b13264：Hexagon NPU バックエンドの FlashAttention と行列積を HVX で高速化（#34650）",
+      "title_en": "llama.cpp b13264: HVX optimizations for FlashAttention and matmul in the Hexagon NPU backend (#34650)",
+      "summary_ja": "12月14日のプレリリース b13264 で、Snapdragon 向け ggml-hexagon バックエンドの HVX 経路が最適化された。タイル化行列積に重みの1次元パック DMA を追加し、FlashAttention では GQA の複数ヘッド同時処理と、Q8_0 の K キャッシュに対するネイティブ INT8 演算を使うようになった。W8A8 の重み再スケーリングも並列分割される。",
+      "summary_en": "Pre-release b13264 (Dec 14) optimizes the HVX paths of the ggml-hexagon backend for Snapdragon. It adds packed 1D weight DMA for the tiled matmul, multi-head GQA handling and native INT8 math for Q8_0 K-cache in flash attention, and parallel splitting for W8A8 weight rescaling.",
+      "tags": [
+        "Hexagon",
+        "NPU",
+        "HVX",
+        "FlashAttention",
+        "Q8_0",
+        "Snapdragon"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13264"
+    },
+    {
+      "title": "llama.cpp b13265：Vulkan シェーダーを Shaderc で必要時にコンパイルする方式へ変更（#33639）",
+      "title_en": "llama.cpp b13265: Vulkan shaders now compiled on demand with Shaderc (#33639)",
+      "summary_ja": "12月14日の b13265 で、Vulkan バックエンドがビルド時に全シェーダーを事前生成するのをやめ、GLSL ソースを埋め込んで各バリアントを初回使用時に Shaderc でコンパイルする方式になった。生成した SPIR-V はパイプライン・デバイス間でキャッシュされる。固定版の Shaderc をソースからビルドする仕組みも加わった。",
+      "summary_en": "In b13265 (Dec 14), the Vulkan backend stops pre-generating every shader at build time; GLSL sources are embedded and each variant is compiled with Shaderc on first use, with SPIR-V cached across pipelines and devices. A pinned Shaderc is now built from source.",
+      "tags": [
+        "Vulkan",
+        "Shaderc",
+        "SPIR-V",
+        "ビルド"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13265"
+    }
+  ]
+}
