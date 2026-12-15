@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-16",
+  "items": [
+    {
+      "title": "NVIDIA の運転シミュレーション評価モデル「Halos Safety Reasoner」（9B）の GGUF を prithivMLmods が公開（元モデルは12/7公開）",
+      "title_en": "prithivMLmods publishes GGUFs of NVIDIA's 9B Halos Safety Reasoner for reviewing driving simulations (original model released Dec 7)",
+      "summary_ja": "Halos Safety Reasoner は、運転シミュレーションを見て衝突や道路逸脱の有無を調べ、根拠付きの報告を出力するモデル。Qwen3.5-9B を微調整したもので、パラメータ数は約9.4B。GGUF 版は Q3_K_S から Q8_0、BF16 までの量子化に加え、画像入力用の mmproj（BF16 / Q8_0）を含む。モデルのライセンスは OpenMDW-1.1。",
+      "summary_en": "Halos Safety Reasoner reviews driving simulations for collisions and road departures and writes an evidence-based report. It is fine-tuned from Qwen3.5-9B and has about 9.4B parameters. The GGUF repo covers quants from Q3_K_S to Q8_0 plus BF16, along with mmproj vision files (BF16 / Q8_0). The model license is OpenMDW-1.1.",
+      "tags": ["9B", "Vision", "Q4_K_M", "Q8_0", "mmproj", "OpenMDW-1.1"],
+      "url": "https://huggingface.co/prithivMLmods/Halos-Safety-Reasoner-GGUF"
+    },
+    {
+      "title": "llama.cpp b13327：OpenCL の Flash Attention で因果マスクの有無を推測しないよう修正",
+      "title_en": "llama.cpp b13327: OpenCL flash attention no longer guesses whether attention is causal",
+      "summary_ja": "12月15日のプレリリース b13327 で、OpenCL バックエンドの Flash Attention 処理（ggml_cl_flash_attn_prefill_bin）が is_causal を推測で決めないようになった。マスクが指定されていないアテンションでも因果的かどうかを推測していた点が、Issue #34594 で不具合として報告されていた。",
+      "summary_en": "Pre-release b13327 (Dec 15) stops the OpenCL backend's flash attention path (ggml_cl_flash_attn_prefill_bin) from inferring is_causal. Issue #34594 had reported as a bug that the code made this guess even for attention with no mask.",
+      "tags": ["OpenCL", "FlashAttention", "不具合修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13327"
+    },
+    {
+      "title": "llama.cpp b13338：投機的デコードのドラフト側が本体モデルの計算バッファを共有（#34202）",
+      "title_en": "llama.cpp b13338: draft contexts now share the target model's compute buffers (#34202)",
+      "summary_ja": "12月15日の b13338 で、ドラフト用コンテキストが本体（ターゲット）側の計算バッファを使い回すようになった。両者のデバイスとバッファの種類が同じで、どちらもパイプライン並列を使っていない場合に有効になる。環境変数 LLAMA_SHARE_COMPUTE_BUFFERS=0 で無効にできる。",
+      "summary_en": "In b13338 (Dec 15), a draft context reuses its target's compute buffers. This applies when both use the same devices and buffer types and neither uses pipeline parallelism. Set LLAMA_SHARE_COMPUTE_BUFFERS=0 to turn it off.",
+      "tags": ["投機的デコード", "メモリ", "ggml"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13338"
+    },
+    {
+      "title": "llama.cpp b13304：Vulkan で AMD GCN 世代 GPU のプロンプト処理を高速化（#34197）",
+      "title_en": "llama.cpp b13304: faster Vulkan prompt processing on AMD GCN GPUs (#34197)",
+      "summary_ja": "b13304 で、Vulkan バックエンドに AMD GCN 向けの新しい量子化行列積の方式（n-first）が加わり、プロンプト処理が速くなった。大きな ubatch の扱いの修正と、量子化形式ごとの調整も含む。対象は GCN 世代の GPU に限られる。",
+      "summary_en": "b13304 adds an n-first quantized matmul mode to the Vulkan backend that speeds up prompt processing on AMD GCN GPUs. It also fixes handling of larger ubatch sizes and tunes individual quant types. Only the GCN family is affected.",
+      "tags": ["Vulkan", "AMD GCN", "高速化"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13304"
+    }
+  ]
+}

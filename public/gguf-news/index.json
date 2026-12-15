@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "days": [
+    {
+      "date": "2026-12-16",
+      "count": 4,
+      "headlines": [
+        "NVIDIA の運転シミュレーション評価モデル「Halos Safety Reasoner」（9B）の GGUF を prithivMLmods が公開（元モデルは12/7公開）",
+        "llama.cpp b13327：OpenCL の Flash Attention で因果マスクの有無を推測しないよう修正",
+        "llama.cpp b13338：投機的デコードのドラフト側が本体モデルの計算バッファを共有（#34202）"
+      ],
+      "headlines_en": [
+        "prithivMLmods publishes GGUFs of NVIDIA's 9B Halos Safety Reasoner for reviewing driving simulations (original model released Dec 7)",
+        "llama.cpp b13327: OpenCL flash attention no longer guesses whether attention is causal",
+        "llama.cpp b13338: draft contexts now share the target model's compute buffers (#34202)"
+      ]
+    },
     {
       "date": "2026-12-15",
       "count": 2,
