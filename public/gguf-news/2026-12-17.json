@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-17",
+  "items": [
+    {
+      "title": "NVIDIA の判定特化モデル「Nemotron 3.5 Decision 8B」の GGUF を prithivMLmods が公開（元モデルは12/15公開）",
+      "title_en": "prithivMLmods publishes GGUFs of NVIDIA's Nemotron 3.5 Decision 8B (original model released Dec 15)",
+      "summary_ja": "文章を生成するのではなく、テキストや JSON の内容に対する選択・はい/いいえ・段階評価の質問に、各選択肢の確率を1回の推論で返すモデル。パラメータ数は約8.5Bで、モデルの振り分けやツール選択、ポリシー確認などを想定している。GGUF は Q3_K_M から Q8_0、NVFP4、BF16 まであり、Q4_K_M は約5.2GB。llama.cpp では llama-server の /v1/systemone で使う（対応は #33620）。ライセンスは OpenMDW-1.1。",
+      "summary_en": "Instead of generating text, this model answers choice, yes/no and ordered-score questions about a text or JSON input, returning a probability for each option in a single pass. It has about 8.5B parameters and targets model routing, tool selection and policy checks. The GGUFs range from Q3_K_M to Q8_0, plus NVFP4 and BF16; Q4_K_M is about 5.2 GB. In llama.cpp it is served through llama-server's /v1/systemone endpoint (support added in #33620). License: OpenMDW-1.1.",
+      "tags": ["8B", "判定モデル", "Q4_K_M", "Q8_0", "NVFP4", "OpenMDW-1.1"],
+      "url": "https://huggingface.co/prithivMLmods/NVIDIA-Nemotron-3.5-Decision-8B-GGUF"
+    },
+    {
+      "title": "ggml-org が 0.3B の軽量音声合成モデル「Reverb-TTS」の GGUF を公開、llama.cpp も対応（#34638）",
+      "title_en": "ggml-org publishes GGUFs of the 0.3B Reverb-TTS speech model, now supported in llama.cpp (#34638)",
+      "summary_ja": "Software Mansion の音声合成モデル Reverb-TTS に llama.cpp が対応した（12月14日マージ）。GGUF は Q8_0 が約351MB、BF16 が約658MB と小さい。英・独・仏・西・伊・葡・ポーランド語に対応し、日本語は対応言語に含まれていない。16種類のプリセット音声と、参照音声を使った声の複製が使え、llama-tts コマンドまたはサーバーの /tts から利用できる。重みは CC BY-NC 4.0 で、商用利用はできない。",
+      "summary_en": "llama.cpp now supports Software Mansion's Reverb-TTS speech synthesis model (merged Dec 14). The GGUFs are small: about 351 MB for Q8_0 and 658 MB for BF16. It covers English, German, French, Spanish, Italian, Portuguese and Polish; Japanese is not among the listed languages. It offers 16 preset voices and voice cloning from a reference clip, via the llama-tts command or the server's /tts endpoint. The weights are CC BY-NC 4.0, so commercial use is not allowed.",
+      "tags": ["0.3B", "音声合成", "Q8_0", "BF16", "CC BY-NC 4.0"],
+      "url": "https://huggingface.co/ggml-org/Reverb-TTS-GGUF"
+    },
+    {
+      "title": "llama.cpp がバージョン 1.2.0 に更新（#34894、12/16）",
+      "title_en": "llama.cpp moves to version 1.2.0 (#34894, Dec 16)",
+      "summary_ja": "v1.2.0 では、Cohere Transcribe 2.0 や Nemotron 3.5 Decision 8B などの新モデル対応、MoE キャッシュの強化、投機的デコードでの計算バッファ共有が加わった。同梱の ggml は v1.3.0 になり、三値量子化形式 PTQ1_0 の追加、Vulkan シェーダーの必要時コンパイルと PowerVR 対応、OpenCL の DP4A 行列積、Hexagon の最適化などを含む。API では、llama_detokenize() が結果のサイズあふれ時に INT32_MIN を返すようになり、/embeddings は RANK プーリングを受け付けなくなった。",
+      "summary_en": "v1.2.0 adds models including Cohere Transcribe 2.0 and Nemotron 3.5 Decision 8B, extends the MoE cache, and shares compute buffers in speculative decoding. The bundled ggml moves to v1.3.0, with the new PTQ1_0 ternary format, on-demand Vulkan shader compilation and PowerVR support, OpenCL DP4A matmul, and Hexagon optimizations. On the API side, llama_detokenize() now returns INT32_MIN when the result size overflows, and /embeddings rejects RANK pooling.",
+      "tags": ["正式版", "v1.2.0", "ggml 1.3.0", "API変更"],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34894"
+    },
+    {
+      "title": "llama.cpp：Android 向け Adreno 用コンパイル済み OpenCL カーネルの自動取得に対応、Adreno 840 でプロンプト処理が1.6〜2.3倍（#34530、master）",
+      "title_en": "llama.cpp: Android builds can fetch Qualcomm's prebuilt Adreno OpenCL kernels, 1.6-2.3x faster prefill on Adreno 840 (#34530, master)",
+      "summary_ja": "Qualcomm が配布する libadreno-opencl-kernels.so（Adreno 840 / 850 用）を、Android ARM64 向けビルドの CMake 設定時に自動でダウンロードできるようになった。PR の計測では、pp512 が Adreno 840 の Llama-3.2-3B Q4_0 で 196 から 411 t/s に向上し、Adreno 850 では Flash Attention 使用時に3〜17%の向上だった。取得をやめるには GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH=OFF を指定する。ライブラリには llama.cpp 本体とは別のライセンスファイルが付く。12月16日に統合され、バージョン 1.2.0 への更新より後の変更。",
+      "summary_en": "Android ARM64 builds can now download Qualcomm's libadreno-opencl-kernels.so (for Adreno 840 and 850) when CMake is configured. In the PR's benchmarks, pp512 for Llama-3.2-3B Q4_0 on the Adreno 840 rises from 196 to 411 t/s, while the Adreno 850 gains 3-17% with flash attention on. Set GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH=OFF to skip the download. The library comes with its own license file, separate from llama.cpp's. Merged on Dec 16, after the 1.2.0 version bump.",
+      "tags": ["OpenCL", "Adreno 840/850", "Android", "高速化"],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34530"
+    },
+    {
+      "title": "llama.cpp：Adreno 7xx（A7x）の GPU で Flash Attention が動作するよう修正（#34836、master）",
+      "title_en": "llama.cpp: OpenCL flash attention now runs on Adreno A7x GPUs (#34836, master)",
+      "summary_ja": "一部の Adreno 7xx では、OpenCL コンパイラのクラッシュを避けるため Flash Attention が GPU で無効になっていた。修正により f16・q8_0・q4_0 の KV キャッシュで使えるようになった。Galaxy S23（Adreno 740）の Qwen3-1.7B Q4_0 では、Flash Attention なしの従来比でプロンプト処理が5〜11倍速くなる一方、生成は14〜21%遅くなる。既定の -fa auto で有効になるため、生成速度を優先する場合は -fa off で従来の動作に戻せる。12月16日に統合された。",
+      "summary_en": "Flash attention had been disabled on the GPU for some Adreno 7xx devices because their OpenCL compilers crashed. The fix enables it for f16, q8_0 and q4_0 KV caches. With Qwen3-1.7B Q4_0 on a Galaxy S23 (Adreno 740), prompt processing is 5-11x faster than before without flash attention, but generation is 14-21% slower. The default -fa auto now turns it on; use -fa off to restore the old behavior if generation speed matters more. Merged on Dec 16.",
+      "tags": ["OpenCL", "Adreno 7xx", "Android", "FlashAttention", "不具合修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34836"
+    }
+  ]
+}

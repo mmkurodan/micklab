@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "days": [
+    {
+      "date": "2026-12-17",
+      "count": 5,
+      "headlines": [
+        "NVIDIA の判定特化モデル「Nemotron 3.5 Decision 8B」の GGUF を prithivMLmods が公開（元モデルは12/15公開）",
+        "ggml-org が 0.3B の軽量音声合成モデル「Reverb-TTS」の GGUF を公開、llama.cpp も対応（#34638）",
+        "llama.cpp がバージョン 1.2.0 に更新（#34894、12/16）"
+      ],
+      "headlines_en": [
+        "prithivMLmods publishes GGUFs of NVIDIA's Nemotron 3.5 Decision 8B (original model released Dec 15)",
+        "ggml-org publishes GGUFs of the 0.3B Reverb-TTS speech model, now supported in llama.cpp (#34638)",
+        "llama.cpp moves to version 1.2.0 (#34894, Dec 16)"
+      ]
+    },
     {
       "date": "2026-12-16",
       "count": 4,
