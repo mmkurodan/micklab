@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "days": [
+    {
+      "date": "2026-12-18",
+      "count": 2,
+      "headlines": [
+        "Hugging Face のチームが協調作業向け 9B モデル「SmolSwarm-9B」を公開、GGUF も提供（12/17）",
+        "Microsoft の Android 画面操作モデル「Sico-GUI」に 0.8B〜9B の GGUF 版（mradermacher、元モデルは12/4公開）"
+      ],
+      "headlines_en": [
+        "Hugging Face team releases SmolSwarm-9B, a 9B model trained for teamwork, with GGUF builds (Dec 17)",
+        "GGUF builds (0.8B-9B) available for Sico-GUI, Microsoft's Android GUI agent (mradermacher; original released Dec 4)"
+      ]
+    },
     {
       "date": "2026-12-17",
       "count": 5,

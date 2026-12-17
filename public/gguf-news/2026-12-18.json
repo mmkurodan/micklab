@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-18",
+  "items": [
+    {
+      "title": "Hugging Face のチームが協調作業向け 9B モデル「SmolSwarm-9B」を公開、GGUF も提供（12/17）",
+      "title_en": "Hugging Face team releases SmolSwarm-9B, a 9B model trained for teamwork, with GGUF builds (Dec 17)",
+      "summary_ja": "Qwen3.5-9B を微調整し、複数のエージェントが共有掲示板で計画を出し合い、互いの作業をコードで検証する使い方に特化させた研究用モデル。モデルカードによると、4体チームでの数学問題（AoPS-400）の正答率は元モデルの67.7%から76.0%に上がった。llama-server で Q8_0 版を動かすコマンド例も載っている。学習・評価は数学のみで、通常の会話、コーディング、多言語、画像入力の性能は未評価。ライセンスは Apache 2.0。",
+      "summary_en": "A research model fine-tuned from Qwen3.5-9B to work in multi-agent teams that share a message board, post plans and check each other's work with code. Per the model card, a team of four scores 76.0% on the AoPS-400 math set, up from 67.7% for the base model. The card includes a llama-server command for the Q8_0 GGUF. Training and evaluation covered math only; chat, coding, multilingual and vision performance were not evaluated. License: Apache 2.0.",
+      "tags": ["9B", "マルチエージェント", "Q8_0", "Apache 2.0"],
+      "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"
+    },
+    {
+      "title": "Microsoft の Android 画面操作モデル「Sico-GUI」に 0.8B〜9B の GGUF 版（mradermacher、元モデルは12/4公開）",
+      "title_en": "GGUF builds (0.8B-9B) available for Sico-GUI, Microsoft's Android GUI agent (mradermacher; original released Dec 4)",
+      "summary_ja": "Android のスクリーンショットを読み取り、自然言語の指示に沿ってタップ・文字入力・スクロールなどの操作を構造化された形で出力する画像対応モデル。0.8B／2B／4B／9B の4サイズがあり、mradermacher が各サイズの GGUF を公開している。4B 版は Q2_K から Q8_0、f16 まで選べ、Q4_K_M は約2.8GB。画像入力には同梱の mmproj（Q8_0 は約0.5GB）も必要。4B のベースは Qwen3.5-4B で、ライセンスは MIT。",
+      "summary_en": "Sico-GUI reads Android screenshots and outputs structured actions such as tap, type and scroll to carry out natural-language instructions. It comes in 0.8B, 2B, 4B and 9B sizes, and mradermacher hosts GGUFs for each. The 4B repo covers Q2_K through Q8_0 plus f16; Q4_K_M is about 2.8 GB. Image input also needs the bundled mmproj file (about 0.5 GB at Q8_0). The 4B model is based on Qwen3.5-4B and is MIT licensed.",
+      "tags": ["0.8B", "2B", "4B", "9B", "Vision", "Android", "Q4_K_M", "Q8_0", "mmproj", "MIT"],
+      "url": "https://huggingface.co/mradermacher/Sico-GUI-4B-GGUF"
+    }
+  ]
+}
