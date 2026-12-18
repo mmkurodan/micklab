@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-19",
+  "items": [
+    {
+      "title": "Ai2 のブラウザ操作モデル「MolmoWeb 2」4B 版の GGUF を prithivMLmods が公開（元モデルは2026年12月公開）",
+      "title_en": "prithivMLmods publishes GGUF builds of the 4B MolmoWeb 2, Ai2's browser-operating agent (original released December 2026)",
+      "summary_ja": "Web ページのスクリーンショットと指示文、直近の操作履歴を受け取り、クリック・文字入力・スクロールなど次のブラウザ操作を出力する画像対応モデル。Qwen3.5-4B を微調整したもので、画像エンコーダーを含めると約5B。量子化は IQ2_XXS から Q8_0、BF16 まであり、Q4_K_M は約2.8GB。画像入力用の mmproj（Q8_0 は約0.37GB）も同梱されている。モデルカード記載の WebVoyager のスコアは89.1%。ライセンスは Apache 2.0。",
+      "summary_en": "A vision model that takes a web page screenshot, an instruction and recent action history, then outputs the next browser action such as click, type or scroll. It is fine-tuned from Qwen3.5-4B and totals about 5B with the vision encoder. Quantizations run from IQ2_XXS to Q8_0 plus BF16; Q4_K_M is about 2.8 GB. The mmproj files needed for image input are included (about 0.37 GB at Q8_0). The model card reports 89.1% on WebVoyager. License: Apache 2.0.",
+      "tags": ["4B", "Vision", "Webエージェント", "Q4_K_M", "Q8_0", "mmproj", "Apache 2.0"],
+      "url": "https://huggingface.co/prithivMLmods/molmoweb2_4B-GGUF"
+    }
+  ]
+}

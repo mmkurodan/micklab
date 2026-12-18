@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "days": [
+    {
+      "date": "2026-12-19",
+      "count": 1,
+      "headlines": [
+        "Ai2 のブラウザ操作モデル「MolmoWeb 2」4B 版の GGUF を prithivMLmods が公開（元モデルは2026年12月公開）"
+      ],
+      "headlines_en": [
+        "prithivMLmods publishes GGUF builds of the 4B MolmoWeb 2, Ai2's browser-operating agent (original released December 2026)"
+      ]
+    },
     {
       "date": "2026-12-18",
       "count": 2,

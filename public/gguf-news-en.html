@@ -98,6 +98,12 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-12-19">
+      <div class="cat-head"><h2>2026-12-19</h2><span class="count">1 items</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><span class="badge">4B</span> <span class="badge">Vision</span> <span class="badge">Webエージェント</span> <span class="badge">Q4_K_M</span> <span class="badge">Q8_0</span> <span class="badge">mmproj</span> <span class="badge">Apache 2.0</span> <h3>prithivMLmods publishes GGUF builds of the 4B MolmoWeb 2, Ai2&#x27;s browser-operating agent (original released December 2026)</h3><p>A vision model that takes a web page screenshot, an instruction and recent action history, then outputs the next browser action such as click, type or scroll. It is fine-tuned from Qwen3.5-4B and totals about 5B with the vision encoder. Quantizations run from IQ2_XXS to Q8_0 plus BF16; Q4_K_M is about 2.8 GB. The mmproj files needed for image input are included (about 0.37 GB at Q8_0). The model card reports 89.1% on WebVoyager. License: Apache 2.0.</p><p class="news-src"><a href="https://huggingface.co/prithivMLmods/molmoweb2_4B-GGUF" target="_blank" rel="noopener">Source: https://huggingface.co/prithivMLmods/molmoweb2_4B-GGUF</a></p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-12-18">
       <div class="cat-head"><h2>2026-12-18</h2><span class="count">2 items</span></div>
       <div class="apps news-list">
@@ -129,12 +135,6 @@
       <div class="apps news-list">
         <div class="card news-item"><span class="badge">Hexagon</span> <span class="badge">NPU</span> <span class="badge">HVX</span> <span class="badge">FlashAttention</span> <span class="badge">Q8_0</span> <span class="badge">Snapdragon</span> <h3>llama.cpp b13264: HVX optimizations for FlashAttention and matmul in the Hexagon NPU backend (#34650)</h3><p>Pre-release b13264 (Dec 14) optimizes the HVX paths of the ggml-hexagon backend for Snapdragon. It adds packed 1D weight DMA for the tiled matmul, multi-head GQA handling and native INT8 math for Q8_0 K-cache in flash attention, and parallel splitting for W8A8 weight rescaling.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13264" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b13264</a></p></div>
         <div class="card news-item"><span class="badge">Vulkan</span> <span class="badge">Shaderc</span> <span class="badge">SPIR-V</span> <span class="badge">ビルド</span> <h3>llama.cpp b13265: Vulkan shaders now compiled on demand with Shaderc (#33639)</h3><p>In b13265 (Dec 14), the Vulkan backend stops pre-generating every shader at build time; GLSL sources are embedded and each variant is compiled with Shaderc on first use, with SPIR-V cached across pipelines and devices. A pinned Shaderc is now built from source.</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13265" target="_blank" rel="noopener">Source: https://github.com/ggml-org/llama.cpp/releases/tag/b13265</a></p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-12-14">
-      <div class="cat-head"><h2>2026-12-14</h2><span class="count">1 items</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><span class="badge">0.8B</span> <span class="badge">2B</span> <span class="badge">4B</span> <span class="badge">Vision</span> <span class="badge">Q4_K_M</span> <span class="badge">Q8_0</span> <span class="badge">mmproj</span> <h3>GGUF builds (0.8B–4B) appear for SAMTok-v2, PKU MSALab&#x27;s pixel-level VLM (mradermacher, prithivMLmods)</h3><p>SAMTok-v2 is a Qwen3.5-based vision-language model that emits object masks as two discrete tokens in its text output (paper arXiv 2612.14240, released in December). mradermacher has published 0.8B/2B/4B GGUFs and prithivMLmods 2B/4B GGUFs, both with mmproj vision projectors and a wide range of quants such as Q4_K_M. Turning mask tokens back into pixels, or giving mask/region prompts, needs the separately distributed SAM 2.1-based SAMTok-v2-Tokenizer, so the GGUF alone is likely limited to ordinary image Q&amp;A.</p><p class="news-src"><a href="https://huggingface.co/mradermacher/SAMTok-v2-4B-GGUF" target="_blank" rel="noopener">Source: https://huggingface.co/mradermacher/SAMTok-v2-4B-GGUF</a></p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->

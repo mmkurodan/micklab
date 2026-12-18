@@ -98,6 +98,12 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-12-19">
+      <div class="cat-head"><h2>2026-12-19</h2><span class="count">1 件</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><span class="badge">4B</span> <span class="badge">Vision</span> <span class="badge">Webエージェント</span> <span class="badge">Q4_K_M</span> <span class="badge">Q8_0</span> <span class="badge">mmproj</span> <span class="badge">Apache 2.0</span> <h3>Ai2 のブラウザ操作モデル「MolmoWeb 2」4B 版の GGUF を prithivMLmods が公開（元モデルは2026年12月公開）</h3><p>Web ページのスクリーンショットと指示文、直近の操作履歴を受け取り、クリック・文字入力・スクロールなど次のブラウザ操作を出力する画像対応モデル。Qwen3.5-4B を微調整したもので、画像エンコーダーを含めると約5B。量子化は IQ2_XXS から Q8_0、BF16 まであり、Q4_K_M は約2.8GB。画像入力用の mmproj（Q8_0 は約0.37GB）も同梱されている。モデルカード記載の WebVoyager のスコアは89.1%。ライセンスは Apache 2.0。</p><p class="news-src"><a href="https://huggingface.co/prithivMLmods/molmoweb2_4B-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/prithivMLmods/molmoweb2_4B-GGUF</a></p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-12-18">
       <div class="cat-head"><h2>2026-12-18</h2><span class="count">2 件</span></div>
       <div class="apps news-list">
@@ -129,12 +135,6 @@
       <div class="apps news-list">
         <div class="card news-item"><span class="badge">Hexagon</span> <span class="badge">NPU</span> <span class="badge">HVX</span> <span class="badge">FlashAttention</span> <span class="badge">Q8_0</span> <span class="badge">Snapdragon</span> <h3>llama.cpp b13264：Hexagon NPU バックエンドの FlashAttention と行列積を HVX で高速化（#34650）</h3><p>12月14日のプレリリース b13264 で、Snapdragon 向け ggml-hexagon バックエンドの HVX 経路が最適化された。タイル化行列積に重みの1次元パック DMA を追加し、FlashAttention では GQA の複数ヘッド同時処理と、Q8_0 の K キャッシュに対するネイティブ INT8 演算を使うようになった。W8A8 の重み再スケーリングも並列分割される。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13264" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13264</a></p></div>
         <div class="card news-item"><span class="badge">Vulkan</span> <span class="badge">Shaderc</span> <span class="badge">SPIR-V</span> <span class="badge">ビルド</span> <h3>llama.cpp b13265：Vulkan シェーダーを Shaderc で必要時にコンパイルする方式へ変更（#33639）</h3><p>12月14日の b13265 で、Vulkan バックエンドがビルド時に全シェーダーを事前生成するのをやめ、GLSL ソースを埋め込んで各バリアントを初回使用時に Shaderc でコンパイルする方式になった。生成した SPIR-V はパイプライン・デバイス間でキャッシュされる。固定版の Shaderc をソースからビルドする仕組みも加わった。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13265" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13265</a></p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-12-14">
-      <div class="cat-head"><h2>2026-12-14</h2><span class="count">1 件</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><span class="badge">0.8B</span> <span class="badge">2B</span> <span class="badge">4B</span> <span class="badge">Vision</span> <span class="badge">Q4_K_M</span> <span class="badge">Q8_0</span> <span class="badge">mmproj</span> <h3>北京大学 MSALab の画素レベル VLM「SAMTok-v2」に 0.8B〜4B の GGUF 版が公開（mradermacher・prithivMLmods）</h3><p>SAMTok-v2 は Qwen3.5 をベースに、物体マスクを2つの離散トークンとして文章中に出力する画像言語モデル（論文 arXiv 2612.14240、12月公開）。mradermacher が 0.8B／2B／4B、prithivMLmods が 2B／4B の GGUF を mmproj（ビジョン用プロジェクタ）付きで公開し、Q4_K_M など幅広い量子化が選べる。ただしマスクを画像に戻す処理やマスク・領域入力には別配布の SAM 2.1 ベースのトークナイザー（SAMTok-v2-Tokenizer）が必要で、GGUF 単体で使えるのは通常の画像質問応答などに限られる見込み。</p><p class="news-src"><a href="https://huggingface.co/mradermacher/SAMTok-v2-4B-GGUF" target="_blank" rel="noopener">出典: https://huggingface.co/mradermacher/SAMTok-v2-4B-GGUF</a></p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->
