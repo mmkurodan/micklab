@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>不具合報告・要望 — Mick Lab</title>
+  <meta name="robots" content="noindex">
+  <link rel="alternate" hreflang="ja" href="/support.html">
+  <link rel="alternate" hreflang="en" href="/support-en.html">
+  <link rel="stylesheet" href="/support/support.css">
+</head>
+<body>
+  <header>
+    <a href="/">← ホームへ戻る</a>
+    <nav class="lang-switch" aria-label="Language switch">
+      <a href="/support.html" aria-current="page">日本語</a>
+      <span>|</span>
+      <a href="/support-en.html">English</a>
+    </nav>
+  </header>
+  <main>
+    <section class="card">
+      <p class="eyebrow">Support</p>
+      <h1>不具合報告・要望の受付</h1>
+      <div class="notice">
+        <ul>
+          <li><strong>対応はベストエフォートです。</strong>開発者が個人で、私的な時間に対応しています。返信や修正の有無、その時期はお約束できません。</li>
+          <li><strong>不適切と判断した投稿は、予告なく削除します。</strong>（誹謗中傷、宣伝、無関係な内容、個人情報を含むものなど）</li>
+          <li>スレッドは<strong>投稿者本人とサイト管理者だけ</strong>が見られます。管理者は内容を読みますので、メールアドレスやパスワードなどの個人情報は書かないでください。</li>
+          <li>ログインせずに投稿した場合、スレッドは<strong>このブラウザからのみ</strong>見られます。ブラウザのデータを消すと見られなくなります。別の端末からも見るには、Google アカウントと紐付けてください。</li>
+          <li>Google アカウントと紐付けると、管理者の返信がそのアドレスにメールで通知されます。紐付けていない場合は、このページで「新しい返信」の表示を確認してください。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="account"><p class="note">読み込み中…</p></section>
+
+    <div id="board" hidden>
+      <div id="view-list">
+        <section class="card">
+          <h2>自分のスレッド</h2>
+          <div id="thread-list"><p class="note">読み込み中…</p></div>
+        </section>
+
+        <section class="card">
+          <h2>新しいスレッドを作成</h2>
+          <form id="new-form" novalidate>
+            <div class="row">
+              <div>
+                <label for="new-type">種類</label>
+                <select id="new-type" name="type"></select>
+              </div>
+              <div>
+                <label for="new-app">対象アプリ</label>
+                <select id="new-app" name="app"></select>
+              </div>
+            </div>
+            <label for="new-title">件名（100 文字まで）</label>
+            <input type="text" id="new-title" name="title" maxlength="100" required>
+            <label for="new-body">内容（4000 文字まで）</label>
+            <textarea id="new-body" name="body" maxlength="4000" required placeholder="発生した状況、手順、表示されたメッセージなどをできるだけ具体的に書いてください。"></textarea>
+            <div class="row">
+              <div>
+                <label for="new-version">アプリのバージョン（任意）</label>
+                <input type="text" id="new-version" name="appVersion" maxlength="60" placeholder="例: 2026.12.07.2028">
+              </div>
+              <div>
+                <label for="new-device">端末・OS（任意）</label>
+                <input type="text" id="new-device" name="device" maxlength="100" placeholder="例: Pixel 6a / Android 16">
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" name="agree"> 上記の注意事項（ベストエフォートでの対応、不適切な投稿の削除）を理解しました。</label>
+            <button class="btn" id="new-send" type="submit">送信</button>
+            <p class="status" id="new-status"></p>
+          </form>
+        </section>
+      </div>
+
+      <div id="view-thread" hidden>
+        <section class="card">
+          <p><a href="#" id="back-link">← 一覧へ戻る</a></p>
+          <h2 id="thread-title"></h2>
+          <p class="note" id="thread-meta"></p>
+          <div id="messages"></div>
+          <p class="note" id="closed-note" hidden>このスレッドは終了しています。新しいスレッドを作成してください。</p>
+          <form id="reply-form">
+            <label for="reply-body">返信を書く</label>
+            <textarea id="reply-body" maxlength="4000" required></textarea>
+            <button class="btn" id="reply-send" type="submit">送信</button>
+            <p class="status" id="reply-status"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/support/support.js"></script>
+</body>
+</html>

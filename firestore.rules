@@ -1,0 +1,110 @@
+rules_version = '2';
+
+// Support board: each thread is visible only to the person who opened it and to the site admin.
+// Posters sign in anonymously (optionally linked to Google later), so the uid is the identity.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Replace with the admin's Firebase Auth uid (Google sign-in). Must match public/support/config.js.
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'REPLACE_WITH_ADMIN_UID';
+    }
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(data) {
+      return signedIn() && data.uid == request.auth.uid;
+    }
+
+    function threadAfter(tid) {
+      return getAfter(/databases/$(db)/documents/threads/$(tid)).data;
+    }
+
+    function threadNow(tid) {
+      return get(/databases/$(db)/documents/threads/$(tid)).data;
+    }
+
+    // The same batch must stamp users/{uid}.lastPostAt with this request's time
+    // (see the users rule: at most one post per 30 s per uid).
+    function stampedNow() {
+      return getAfter(/databases/$(db)/documents/users/$(request.auth.uid)).data.lastPostAt == request.time;
+    }
+
+    function shortString(v, maxLen) {
+      return v is string && v.size() <= maxLen;
+    }
+
+    // Rate-limit marker, written in the same batch as every post.
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['lastPostAt'])
+        && request.resource.data.lastPostAt == request.time;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['lastPostAt'])
+        && request.resource.data.lastPostAt == request.time
+        && resource.data.lastPostAt < request.time - duration.value(30, 's');
+      allow delete: if false;
+    }
+
+    // mail/{id} is written only by Cloud Functions (Admin SDK) for the Trigger Email extension;
+    // no client rule matches it, so clients can neither read nor write it.
+
+    match /threads/{tid} {
+      allow get, list: if isAdmin() || isOwner(resource.data);
+
+      allow create: if signedIn()
+        && stampedNow()
+        && request.resource.data.keys().hasOnly(
+             ['uid', 'type', 'app', 'title', 'appVersion', 'device', 'status',
+              'createdAt', 'updatedAt', 'lastBy', 'lang'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.type in ['bug', 'request', 'question', 'other']
+        && shortString(request.resource.data.app, 40)
+        && shortString(request.resource.data.title, 100)
+        && request.resource.data.title.size() > 0
+        && shortString(request.resource.data.appVersion, 60)
+        && shortString(request.resource.data.device, 100)
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.lastBy == 'user'
+        && request.resource.data.get('lang', 'ja') in ['ja', 'en']
+        && existsAfter(/databases/$(db)/documents/threads/$(tid)/messages/first);
+
+      // The owner may only bump updatedAt/lastBy when replying; the admin may change anything.
+      allow update: if isAdmin()
+        || (isOwner(resource.data)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['updatedAt', 'lastBy'])
+            && request.resource.data.updatedAt == request.time
+            && request.resource.data.lastBy == 'user'
+            && resource.data.status != 'closed');
+
+      allow delete: if isAdmin();
+
+      match /messages/{mid} {
+        allow get, list: if isAdmin() || isOwner(threadNow(tid));
+
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['uid', 'role', 'body', 'createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && shortString(request.resource.data.body, 4000)
+          && request.resource.data.body.size() > 0
+          && (
+               (isAdmin() && request.resource.data.role == 'admin')
+            || (request.resource.data.role == 'user'
+                && threadAfter(tid).uid == request.auth.uid
+                && threadAfter(tid).status != 'closed'
+                && threadAfter(tid).updatedAt == request.time
+                && stampedNow())
+          );
+
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+    }
+  }
+}

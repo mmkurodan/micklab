@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bug reports &amp; requests — Mick Lab</title>
+  <meta name="robots" content="noindex">
+  <link rel="alternate" hreflang="ja" href="/support.html">
+  <link rel="alternate" hreflang="en" href="/support-en.html">
+  <link rel="stylesheet" href="/support/support.css">
+</head>
+<body>
+  <header>
+    <a href="/index-en.html">← Back to home</a>
+    <nav class="lang-switch" aria-label="Language switch">
+      <a href="/support.html">日本語</a>
+      <span>|</span>
+      <a href="/support-en.html" aria-current="page">English</a>
+    </nav>
+  </header>
+  <main>
+    <section class="card">
+      <p class="eyebrow">Support</p>
+      <h1>Bug reports &amp; feature requests</h1>
+      <div class="notice">
+        <ul>
+          <li><strong>Support is best-effort.</strong> The apps are maintained by one person in their own spare time. Replies, fixes and their timing cannot be guaranteed.</li>
+          <li><strong>Posts judged inappropriate will be deleted without notice</strong> (abuse, advertising, unrelated content, personal information, etc.).</li>
+          <li>Each thread is visible <strong>only to you and the site admin</strong>. The admin reads what you write, so please do not include personal information such as email addresses or passwords.</li>
+          <li>If you post without signing in, your threads can be viewed <strong>only from this browser</strong> and are lost if you clear its data. To view them from other devices, link a Google account.</li>
+          <li>If you link a Google account, replies from the admin are emailed to that address. Otherwise, check this page for the “New reply” label.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" id="account"><p class="note">Loading…</p></section>
+
+    <div id="board" hidden>
+      <div id="view-list">
+        <section class="card">
+          <h2>My threads</h2>
+          <div id="thread-list"><p class="note">Loading…</p></div>
+        </section>
+
+        <section class="card">
+          <h2>Start a new thread</h2>
+          <form id="new-form" novalidate>
+            <div class="row">
+              <div>
+                <label for="new-type">Type</label>
+                <select id="new-type" name="type"></select>
+              </div>
+              <div>
+                <label for="new-app">App</label>
+                <select id="new-app" name="app"></select>
+              </div>
+            </div>
+            <label for="new-title">Title (up to 100 characters)</label>
+            <input type="text" id="new-title" name="title" maxlength="100" required>
+            <label for="new-body">Message (up to 4000 characters)</label>
+            <textarea id="new-body" name="body" maxlength="4000" required placeholder="Describe what happened, the steps to reproduce it and any message shown, as concretely as you can."></textarea>
+            <div class="row">
+              <div>
+                <label for="new-version">App version (optional)</label>
+                <input type="text" id="new-version" name="appVersion" maxlength="60" placeholder="e.g. 2026.12.07.2028">
+              </div>
+              <div>
+                <label for="new-device">Device / OS (optional)</label>
+                <input type="text" id="new-device" name="device" maxlength="100" placeholder="e.g. Pixel 6a / Android 16">
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" name="agree"> I understand the notes above (best-effort support, removal of inappropriate posts).</label>
+            <button class="btn" id="new-send" type="submit">Send</button>
+            <p class="status" id="new-status"></p>
+          </form>
+        </section>
+      </div>
+
+      <div id="view-thread" hidden>
+        <section class="card">
+          <p><a href="#" id="back-link">← Back to the list</a></p>
+          <h2 id="thread-title"></h2>
+          <p class="note" id="thread-meta"></p>
+          <div id="messages"></div>
+          <p class="note" id="closed-note" hidden>This thread is closed. Please start a new thread.</p>
+          <form id="reply-form">
+            <label for="reply-body">Write a reply</label>
+            <textarea id="reply-body" maxlength="4000" required></textarea>
+            <button class="btn" id="reply-send" type="submit">Send</button>
+            <p class="status" id="reply-status"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/support/support.js"></script>
+</body>
+</html>
