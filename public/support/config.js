@@ -10,7 +10,7 @@ export const firebaseConfig = {
 };
 
 // Firebase Auth uid of the site admin (Google sign-in). Must match isAdmin() in firestore.rules.
-export const ADMIN_UID = "REPLACE_WITH_ADMIN_UID";
+export const ADMIN_UID = "QKdGntR42uadaHSzd1DY0Fbq7h93";
 
 // reCAPTCHA v3 site key registered in App Check. Leave empty to run without App Check.
 export const APP_CHECK_SITE_KEY = "";

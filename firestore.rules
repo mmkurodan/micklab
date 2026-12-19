@@ -7,7 +7,7 @@ service cloud.firestore {
 
     // Replace with the admin's Firebase Auth uid (Google sign-in). Must match public/support/config.js.
     function isAdmin() {
-      return request.auth != null && request.auth.uid == 'REPLACE_WITH_ADMIN_UID';
+      return request.auth != null && request.auth.uid == 'QKdGntR42uadaHSzd1DY0Fbq7h93';
     }
 
     function signedIn() {
