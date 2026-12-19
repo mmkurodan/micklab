@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-20",
+  "items": [
+    {
+      "title": "ストリーミング動画を理解する「StreamDuo-8B」の GGUF を prithivMLmods と mradermacher が公開（論文は12/17公開）",
+      "title_en": "prithivMLmods and mradermacher publish GGUFs of StreamDuo-8B, a streaming video understanding model (paper announced Dec 17)",
+      "summary_ja": "香港理工大学 VCLab のモデルで、過去の場面の説明文と直近の数フレームを組み合わせ、流れてくる動画についての質問に答える。Qwen3-VL-8B-Instruct を微調整したもので、画像エンコーダーを含めると約9B。prithivMLmods 版は Q4_K_S から Q8_0 まであり、Q4_K_M は約5.0GB。画像入力用の mmproj（Q8_0 は約0.75GB）も同梱されている。ライセンスは Apache 2.0 と記載されている。",
+      "summary_en": "Built by VCLab at the Hong Kong Polytechnic University, this model answers questions about incoming video by combining captions of earlier scenes with a few recent frames. It is fine-tuned from Qwen3-VL-8B-Instruct and totals about 9B with the vision encoder. The prithivMLmods repo covers Q4_K_S to Q8_0; Q4_K_M is about 5.0 GB. The mmproj files for image input are included (about 0.75 GB at Q8_0). The repo lists the license as Apache 2.0.",
+      "tags": ["8B", "Vision", "動画理解", "Q4_K_M", "Q8_0", "mmproj", "Apache 2.0"],
+      "url": "https://huggingface.co/prithivMLmods/StreamDuo-8B-GGUF"
+    },
+    {
+      "title": "llama.cpp：Vulkan で Adreno GPU の出力が壊れる問題に対処（#30821、master）",
+      "title_en": "llama.cpp: workaround for broken Vulkan output on Adreno GPUs (#30821, master)",
+      "summary_ja": "Qualcomm 純正の Adreno ドライバーが8ビットベクトルの変換を誤ってコンパイルするため、量子化モデルの出力が誤ったり空になったりしていた。純正ドライバーを検出すると、32ビット整数による処理に自動で切り替わる。PR のテストでは、Adreno 840（Android）の行列積の失敗が2,936件中1,043件から0件になった。一部の MoE 用行列積でのデバイスロストと、Flash Attention の一部の失敗は、Android で残っている。12月19日に統合された。",
+      "summary_en": "Qualcomm's proprietary Adreno driver miscompiles 8-bit vector conversions, so quantized models could return wrong or empty output. llama.cpp now detects that driver and switches to 32-bit integer versions automatically. In the PR's tests, matmul failures on the Adreno 840 (Android) drop from 1,043 of 2,936 to zero. On Android, some MoE matmul cases still end in a lost device and some flash attention cases still fail. Merged on Dec 19.",
+      "tags": ["Vulkan", "Adreno", "Android", "不具合修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/30821"
+    },
+    {
+      "title": "llama.cpp：OpenCL の Flash Attention を Adreno 850 で高速化、-fa auto の速度低下も修正（#35149、#26460、master）",
+      "title_en": "llama.cpp: faster OpenCL flash attention on Adreno 850, plus a fix for slow -fa auto decoding (#35149, #26460, master)",
+      "summary_ja": "#35149 は Adreno 850 の行列演算ユニットを使う Flash Attention を追加した。PR の計測（Llama-3.2-3B Q4_0、文脈4096、コンパイル済みカーネル使用、KV は f16）では、プロンプト処理が28%、生成が64%速くなった。#26460 は、-fa auto で Flash Attention が無効と判定されたときに KV キャッシュの配置が合わず、生成が遅くなる問題を修正した。Adreno 740 の同モデルでは約4.1から8.5 t/s に改善した。該当する端末では、修正前に -fa auto で保存したセッションファイルを読み込めなくなる。どちらも12月19日に統合された。",
+      "summary_en": "#35149 adds a flash attention kernel that uses the Adreno 850's matrix unit. In the PR's benchmarks (Llama-3.2-3B Q4_0, 4096-token depth, prebuilt kernels loaded, f16 KV), prompt processing is 28% faster and generation 64% faster. #26460 fixes slow generation when -fa auto ends up disabling flash attention, which left the KV cache in the wrong layout; the same model on an Adreno 740 goes from about 4.1 to 8.5 t/s. On affected devices, session files saved with -fa auto before the fix no longer load. Both were merged on Dec 19.",
+      "tags": ["OpenCL", "Adreno 850", "Adreno 740", "FlashAttention", "高速化", "不具合修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35149"
+    },
+    {
+      "title": "llama.cpp：Hexagon NPU で推論中に異常終了する問題を修正（#34637、master）",
+      "title_en": "llama.cpp: fix for aborts during inference on the Hexagon NPU (#34637, master)",
+      "summary_ja": "Hexagon v75 で、命令キューの確認が生成の途中でエラーを返すと DSP 側の処理ループが終了し、アプリ側のプロセスまで異常終了していた。修正後は、致命的でないエラーなら処理を続けて再試行する。PR では、Snapdragon 8 Gen 3 搭載の Galaxy で Qwen3.5-9B Q4_K_M に長いプロンプトを処理させ、それまで毎回起きていた異常終了がなくなったと報告されている。12月18日に統合された。",
+      "summary_en": "On Hexagon v75, an error while checking the command queue mid-generation could end the DSP-side loop, which then aborted the host process. The DSP loop now keeps running and retries unless the error is fatal. The PR reports that a long-prompt workload with Qwen3.5-9B Q4_K_M on a Snapdragon 8 Gen 3 Galaxy phone, which had aborted on every attempt, now completes cleanly. Merged on Dec 18.",
+      "tags": ["Hexagon", "NPU", "Android", "不具合修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/pull/34637"
+    }
+  ]
+}

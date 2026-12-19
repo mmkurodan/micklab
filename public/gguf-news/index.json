@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "days": [
+    {
+      "date": "2026-12-20",
+      "count": 4,
+      "headlines": [
+        "ストリーミング動画を理解する「StreamDuo-8B」の GGUF を prithivMLmods と mradermacher が公開（論文は12/17公開）",
+        "llama.cpp：Vulkan で Adreno GPU の出力が壊れる問題に対処（#30821、master）",
+        "llama.cpp：OpenCL の Flash Attention を Adreno 850 で高速化、-fa auto の速度低下も修正（#35149、#26460、master）"
+      ],
+      "headlines_en": [
+        "prithivMLmods and mradermacher publish GGUFs of StreamDuo-8B, a streaming video understanding model (paper announced Dec 17)",
+        "llama.cpp: workaround for broken Vulkan output on Adreno GPUs (#30821, master)",
+        "llama.cpp: faster OpenCL flash attention on Adreno 850, plus a fix for slow -fa auto decoding (#35149, #26460, master)"
+      ]
+    },
     {
       "date": "2026-12-19",
       "count": 1,
