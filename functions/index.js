@@ -5,8 +5,9 @@
 //   - the admin replies            -> mail to the poster, only if their account is linked to Google
 import { initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import { getFirestore, FieldValue } from "firebase-admin/firestore";
+import { getFirestore, FieldValue, Timestamp } from "firebase-admin/firestore";
 import { onDocumentCreated } from "firebase-functions/v2/firestore";
+import { onSchedule } from "firebase-functions/v2/scheduler";
 import { defineString } from "firebase-functions/params";
 import { logger } from "firebase-functions";
 
@@ -88,5 +89,29 @@ export const notifyOnMessage = onDocumentCreated(
         createdAt: FieldValue.serverTimestamp()
       });
     }
+  }
+);
+
+// Threads where the admin replied last and the poster has not answered for 14 days are
+// treated as resolved and closed (the board's notes say so). Runs daily at 04:00 JST.
+const AUTO_CLOSE_DAYS = 14;
+
+export const autoCloseIdleThreads = onSchedule(
+  { schedule: "0 4 * * *", timeZone: "Asia/Tokyo", region: "asia-northeast1" },
+  async () => {
+    const cutoff = Timestamp.fromMillis(Date.now() - AUTO_CLOSE_DAYS * 24 * 60 * 60 * 1000);
+    const snap = await db.collection("threads")
+      .where("lastBy", "==", "admin")
+      .where("updatedAt", "<", cutoff)
+      .get();
+    const targets = snap.docs.filter((d) => d.data().status !== "closed");
+    for (let i = 0; i < targets.length; i += 400) {
+      const batch = db.batch();
+      for (const d of targets.slice(i, i + 400)) {
+        batch.update(d.ref, { status: "closed", closedBy: "auto", closedAt: FieldValue.serverTimestamp() });
+      }
+      await batch.commit();
+    }
+    logger.info("auto-closed idle threads", { count: targets.length, days: AUTO_CLOSE_DAYS });
   }
 );
