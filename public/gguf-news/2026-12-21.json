@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-21",
+  "items": [
+    {
+      "title": "Ai2 の 4B 調査エージェント「DR Tulu 2」の GGUF を prithivMLmods が公開（元モデルは12/1公開）",
+      "title_en": "prithivMLmods publishes GGUFs of DR Tulu 2, Ai2's 4B deep research agent (base model released Dec 1)",
+      "summary_ja": "Ai2 が Qwen3.5-4B をもとに強化学習で仕上げた、Web・科学・金融の調べものを繰り返し行うエージェント向けの 4B モデル。文脈長は128Kで、1回の実行で最大150回のツール呼び出しを想定している。GGUF は IQ3_XXS から BF16 まで揃い、Q4_K_M は約2.8GB、Q8_0 は約4.6GB。ライセンスは Apache 2.0 と記載されている。",
+      "summary_en": "A 4B agent model from Ai2, post-trained from Qwen3.5-4B with reinforcement learning, for iterative research across web, science and finance sources. It has a 128K context and is designed for up to 150 tool calls per run. The GGUFs range from IQ3_XXS to BF16; Q4_K_M is about 2.8 GB and Q8_0 about 4.6 GB. The repo lists the license as Apache 2.0.",
+      "tags": ["4B", "エージェント", "ツール呼び出し", "Q4_K_M", "Q8_0", "Apache 2.0"],
+      "url": "https://huggingface.co/prithivMLmods/DR-Tulu2-4B-GGUF"
+    },
+    {
+      "title": "llama.cpp b13549：GPT-NeoX 系モデルの既定の活性化関数を GELU_ERF に変更（#33441）",
+      "title_en": "llama.cpp b13549: GPT-NeoX models now default to the GELU_ERF activation (#33441)",
+      "summary_ja": "GPT-NeoX アーキテクチャのモデルで、既定の活性化関数を GELU_ERF に変更した。あわせて、変換時に隠れ層の活性化関数の情報をメタデータとして保存・読み込みするようにし、警告も追加した。12月20日のビルド。",
+      "summary_en": "GPT-NeoX architecture models now use GELU_ERF as their default activation. The hidden activation type is also saved to and loaded from the model metadata, and a warning was added. Built on Dec 20.",
+      "tags": ["llama.cpp", "GPT-NeoX", "不具合修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13549"
+    }
+  ]
+}

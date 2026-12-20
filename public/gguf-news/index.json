@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "days": [
+    {
+      "date": "2026-12-21",
+      "count": 2,
+      "headlines": [
+        "Ai2 の 4B 調査エージェント「DR Tulu 2」の GGUF を prithivMLmods が公開（元モデルは12/1公開）",
+        "llama.cpp b13549：GPT-NeoX 系モデルの既定の活性化関数を GELU_ERF に変更（#33441）"
+      ],
+      "headlines_en": [
+        "prithivMLmods publishes GGUFs of DR Tulu 2, Ai2's 4B deep research agent (base model released Dec 1)",
+        "llama.cpp b13549: GPT-NeoX models now default to the GELU_ERF activation (#33441)"
+      ]
+    },
     {
       "date": "2026-12-20",
       "count": 4,
