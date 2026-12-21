@@ -59,7 +59,8 @@
             <li>モデル URL からのダウンロードと、端末内 <code>.gguf</code> ファイルの取り込み、LoRA アダプタ（スケール 0.3〜1.0）の適用に対応します。</li>
             <li>生成パラメータ、Think 設定、カスタム chat template、共有 MCP 設定、Function Definitions JSON を組み合わせて運用できます。</li>
             <li>Ollama/OpenAI/Anthropic/Gemini 互換 API と WebUI を同じポートで起動できます。<code>/swagger</code> の Swagger UI で全エンドポイントを確認でき、CORS のオン/オフを Settings で切り替えられます。</li>
-            <li><strong>NEW</strong>: 推論エンジンを llama.cpp v1.0.0 (b12359) / ggml 1.0.0 に更新（LFM3 テキスト/VL/Audio 対応）。「Open in browser」だけで API/WebUI が自動起動し、モデルのダウンロードはサイズ確認と進捗表示付きになりました。常駐埋め込みモデル（Fast Embed）にも対応しています。</li>
+            <li><strong>NEW</strong>: llama.cpp v1.1.0 に更新。アプリ内 Web AI チャット、コード不要の内蔵 MCP サーバーと AI エージェント（TimeKeeper など）、稼働状況バナー、未成年者を性的に扱う応答を止める安全フィルタと「⚑ 報告」を追加し、ツール使用時も API の応答がストリーミングで届くようになりました。</li>
+            <li>2026-11: 推論エンジンを llama.cpp v1.0.0 (b12359) / ggml 1.0.0 に更新（LFM3 テキスト/VL/Audio 対応）。「Open in browser」だけで API/WebUI が自動起動し、モデルのダウンロードはサイズ確認と進捗表示付きになりました。常駐埋め込みモデル（Fast Embed）にも対応しています。</li>
         </ul>
       </div>
     </section>
@@ -108,8 +109,12 @@
         <li><strong>ビジョン & コンテキスト自動拡張</strong>: 既定のビジョンモデルは Qwen3-VL。画像や長いプロンプトが <code>n_ctx</code> を超える場合は端末メモリの範囲で <code>n_ctx</code> を自動拡張して読み込み直し、収まらない場合は API に明確なサーバーエラーを返します。GPU 初期化に失敗した場合は自動的に CPU へフォールバックします。画像トークン上限（既定 1024）で大きな画像を自動縮小し、生成量を KV トークン数で管理して小さな <code>n_ctx</code> でも途中で失敗しません。ビジョンエンコーダは既定で CPU 実行（「Vision Encoder on GPU」で切替）とし、GPU メモリ急増による強制終了を防ぎます。</li>
         <li><strong>出力品質の改善</strong>: UTF-8 連続性ガードで日本語などの多バイト文字の文字化け（「��」）を防止。GPT-OSS（harmony 形式）の思考チャネルを <code>&lt;think&gt;</code> に変換し、思考後に回答が途切れる問題を解消しました。</li>
         <li><strong>モデル検索の強化</strong>: アプリ内の Hugging Face 検索で、モデル名・パラメータ数・量子化をプルダウンで絞り込み（各項目に一言ガイド）、端末に対する適合度レーティングを表示し、mmproj（Projector）ファイルを直接ダウンロードできます。</li>
-        <li><strong>推論エンジン更新</strong>: llama.cpp v1.0.0 (b12359) / ggml 1.0.0 に更新。LFM3（テキスト / VL / Audio）、DeepSeek V4.1 Flash などの新しいアーキテクチャに対応し、Adreno OpenCL GPU（Adreno 605 を含む）を利用できます。MTP 用のローカルパッチも引き続き適用しています。</li>
+        <li><strong>推論エンジン更新</strong>: llama.cpp v1.1.0 / ggml 1.1.1 に更新。LFM3（テキスト / VL / Audio）、DeepSeek V4.1 Flash などの新しいアーキテクチャに対応し、Adreno OpenCL GPU（Adreno 605 を含む）を利用できます。新しめの Arm CPU では dotprod / i8mm に最適化した CPU 処理を自動で選びます。MTP 用のローカルパッチも引き続き適用しています。</li>
         <li><strong>かんたんスタート</strong>: メイン画面の「Open in browser」をタップするだけで API/WebUI サーバーが自動起動します（通知権限がなくても起動可能）。初回起動時は「Web AI Chat」カードがハイライトされ、そのままブラウザでチャットを始められます。初期プロファイルは軽量な「default Light」です。</li>
+        <li><strong>アプリ内 Web AI チャット</strong>: メイン画面の「アプリ内で開く」で WebUI をアプリの画面内に表示します。大きなモデルを前面のまま動かせ、「ブラウザで開く」で従来どおりブラウザも使えます。</li>
+        <li><strong>内蔵 MCP サーバーと AI エージェント</strong>: Web API をコードを書かずに AI のツールにでき（cURL 例や URL を貼るだけ。Wikipedia・Brave Search を同梱）、指示とモデルを決めた AI エージェントもツールとして登録できます（例: 今の日時を答える TimeKeeper。指示に <code>{{date}}</code>・<code>{{time}}</code>・<code>{{battery}}</code> などのタグを使用可）。<code>POST /mcp</code> で同じネットワークの MCP クライアントからも利用でき、ツール使用時も API の応答はストリーミングで届きます。</li>
+        <li><strong>稼働状況バナー</strong>: メイン画面に「待機中」「推論実行中」「モデル読み込み中」を色分けで表示します。</li>
+        <li><strong>安全フィルタと報告</strong>: 未成年者を性的に扱う応答を、ダイレクト実行・WebUI・すべての API で端末内で検出して停止します。不適切な AI の応答は「⚑ 報告」から匿名で報告でき、返信が必要な場合は <a href="https://fd-gally.netlify.app/hf/support.html">サポート掲示板</a> をブラウザで利用できます。</li>
         <li><strong>ダウンロード確認と進捗表示</strong>: アプリ・WebUI どちらからのモデルダウンロードも、ファイルサイズを示した確認ダイアログと進捗ポップアップを表示します（<code>/api/download/check</code>・<code>/api/download/status</code>）。</li>
         <li><strong>Fast Embed（常駐埋め込みモデル）</strong>: チャット用モデルとは別に埋め込みモデルを常駐させ、<code>/api/embed</code>・<code>/v1/embeddings</code>・Gemini <code>embedContent</code> などを高速に処理します。Settings の「Fast Embed model」で有効化でき、既定は同梱の「default embed」（embeddinggemma-300M Q8_0、未取得なら自動ダウンロード）です。</li>
         <li><strong>多言語 WebUI</strong>: WebUI はアプリの表示言語（9 言語）に追従し、MCP・開発者向け画面（接続状態・エラー・ツール呼び出し・統計）まで翻訳されています。</li>
@@ -130,6 +135,7 @@
         <li>ローカル API サーバーは同一端末またはローカルネットワーク向けの利用を想定しています。Android 13 以降で通知権限を許可しない場合もサーバーは起動しますが、常駐通知は表示されません。</li>
         <li>プロファイルのバックアップ／復元は進捗ダイアログ付きで実行され、復元時は既に存在するモデルを自動的に除外します。</li>
         <li>MCP サーバーを設定してメイン画面、API、または WebUI から利用する場合、会話内容やツール入力の一部が設定先 MCP サーバーへ送信されることがあります。</li>
+        <li>「⚑ 報告」で送信した場合に限り、報告内容・モデル名・アプリのバージョン・端末の機種名がサポート掲示板（Firebase）へ送られます。使用する権限と送信される情報は <a href="https://fd-gally.netlify.app/hf/llama-tester/privacy.html">プライバシーポリシー</a> に記載しています。</li>
       </ul>
     </section>
   </main>

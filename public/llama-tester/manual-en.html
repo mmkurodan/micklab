@@ -83,11 +83,13 @@
       <ul>
         <li><strong>API/WebUI status:</strong> Shows whether the API server is running and on which port.</li>
         <li><strong>Speed, temperature, backend:</strong> Shows the last generation speed (tok/s), device temperature (°C), active compute backend (CPU / GPU), and the name of the loaded model.</li>
+        <li><strong>Status banner:</strong> Below the API status, "○ Idle", "● Running inference" or "● Loading a model" is shown in colour, for work from Direct Run, the API or the WebUI alike.</li>
       </ul>
       <h3>Main Action Buttons</h3>
       <ul>
         <li><strong>Start API/WebUI / Stop API/WebUI:</strong> Toggle the API server and WebUI together. Works even without notification permission.</li>
         <li><strong>Web AI Chat (Open in browser):</strong> Starts the server automatically if needed, then opens the WebUI in the browser.</li>
+        <li><strong>Web AI Chat (in app):</strong> The "Open in app" button shows the bundled WebUI inside the app. On some devices large models only run while the app is in the foreground, so this is recommended. Use the browser version for microphone input and for saving files such as conversation exports. Attaching a file while a large model is loaded may stop the server while the file picker is open (you are asked first).</li>
         <li><strong>Reset:</strong> Available even while work is running. Stops the active generation and immediately reinitializes the current profile. If it fails, check the log or load the model again from Settings.</li>
         <li><strong>Settings:</strong> Automatically disabled while inference is busy, and re-enabled when processing completes.</li>
       </ul>
@@ -102,6 +104,7 @@
         <li><strong>Enter Prompt:</strong> Type your prompt.</li>
         <li><strong>Send:</strong> Start generation. If the selected profile's model is not loaded, it will be loaded automatically first.</li>
         <li><strong>Model Output:</strong> Shows model responses. Long-press to select and copy text.</li>
+        <li><strong>⚑ Report:</strong> The button under the Direct Run output reports an inappropriate AI response to the developer (see "11. Safety and Reporting").</li>
       </ul>
       <h3>Processing Status/Logs Section (tap to expand; collapsed by default)</h3>
       <ul>
@@ -132,8 +135,12 @@
         <li><strong>Prompt Template:</strong> Set System Prompt, Think on/off (chat-template-kwargs.enable_thinking), and custom chat template. When no custom template is set, the app first uses GGUF chat_template metadata and otherwise auto-selects by model family. A Bonsai fallback template is included.</li>
         <li><strong>Llama API Server:</strong> Set the server port. The Local URL is shown as <code>http://localhost:&lt;port&gt;</code>, and while connected to Wi-Fi the LAN URL is also shown and can be tapped to copy. Starting it with "Start API/WebUI" or "Open in browser" on the main screen makes both the API and WebUI available on that port.</li>
         <li><strong>MCP Settings:</strong> Save MCP config JSON and Function Definitions JSON as app-wide shared settings separate from model profiles. When the switches are off, they are available only in the WebUI and are treated as absent everywhere else. When enabled, they are also used as shared MCP and function-calling settings for the main prompt input, <code>/api/chat</code>, <code>/api/generate</code>, and <code>/v1/chat/completions</code>.</li>
+        <li><strong>API tools (MCP):</strong> In MCP Settings, "+ Add a tool or AI agent" turns an HTTP API into a tool for the AI without code. Paste a cURL example or URL from the API's documentation to import it. For each value choose whether the AI fills it in, it is fixed, or it is the API key; then "Try it and pick the fields" calls the API and lets you tick what the AI should receive. Definitions for Wikipedia (articles in any language, no API key) and Brave Web Search (web search, needs an API key) are included. They are off after installation: switch Wikipedia on, or enter the Brave API key and switch it on. They can be edited or deleted like any other and made again from their templates.</li>
+        <li><strong>AI agents (MCP):</strong> "Make an AI agent" under the same + button registers an AI with its own instructions and model as a tool. The AI in the chat calls it when needed and gets back only its answer. An agent cannot see the chat, so the AI passes on what it needs. The instructions can contain tags such as <code>{{date}}</code>, <code>{{time}}</code>, <code>{{weekday}}</code>, <code>{{timezone}}</code> and <code>{{battery}}</code>, which are replaced with the device's information at each call (pick them with "Insert a system information tag" in the editor; no extra permission is needed). "TimeKeeper", which tells the current date and time, is included as an example. Only one model can be loaded at a time: "Same model as the chat" runs without switching, while another model is loaded for every call and then switched back (seconds to tens of seconds each way). Download that model first. Agents cannot use other tools.</li>
+        <li><strong>Using tools and agents:</strong> Once switched on, they appear in the WebUI as a server provided by the app; turn it on in the chat. To use them from the main screen and the API as well, also enable MCP outside Web UI and save. They do not depend on model profiles. "Copy definition" shares a definition as JSON, which can be pasted when adding a tool. API keys are not included in copies or backups. URLs must be https:// (http://localhost is allowed on the device).</li>
         <li><strong>Log Settings:</strong> Select log level (default on first launch: INFO).</li>
         <li><strong>Show License:</strong> Display license text.</li>
+        <li><strong>Bug Reports &amp; Requests:</strong> Opens the support board in the browser. Post bug reports, requests and questions there and read the developer's replies.</li>
         <li><strong>Documents:</strong> View the user manual and the privacy policy.</li>
         <li><strong>SAVE &amp; CLOSE:</strong> Save current settings and apply them to the model immediately.</li>
         <li><strong>CLOSE:</strong> Return to the main screen without saving any changes.</li>
@@ -280,6 +287,16 @@
         <li>Right-click the <strong>Download</strong> button and select "Copy link"</li>
         <li>You now have a <strong>direct URL to the GGUF file</strong> that you can paste into the app</li>
       </ol>
+    </section>
+
+    <section class="card">
+      <h2>11. Safety and Reporting</h2>
+      <ul>
+          <li><strong>Safety filter:</strong> If a response starts to sexualize minors, generation stops and a notice is shown instead. It works in Direct Run, the WebUI and every API, and the check runs on the device (nothing is sent anywhere for it).</li>
+          <li><strong>Reporting:</strong> Use "⚑ Report" under the Direct Run output, under each AI message in the WebUI, or at the top of the in-app WebUI. Choose a reason, add details if you like, decide whether to include the AI response (editable before sending) and tap "Send": the report reaches the Mick Lab support board anonymously. Only what you entered, the app version, the device model and the model name are sent; no name or contact details. Reports are used to improve the filter and the default settings.</li>
+          <li><strong>If you want a reply:</strong> Reports sent from the app cannot be answered. "Report in the browser" in the report dialog opens the board in your browser with the form filled in; post there to read the developer's replies. Settings → "Bug Reports &amp; Requests" opens it too.</li>
+      </ul>
+      <p>What a report sends and how it is handled is described in "3. Reports and the Support Board" of the <a href="https://fd-gally.netlify.app/hf/llama-tester/privacy.html#en">privacy policy</a>. Board: <a href="https://fd-gally.netlify.app/hf/support-en.html">support board</a></p>
     </section>
 
     <section class="card">
