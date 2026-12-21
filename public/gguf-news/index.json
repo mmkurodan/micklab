@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "days": [
+    {
+      "date": "2026-12-22",
+      "count": 3,
+      "headlines": [
+        "llama.cpp b13554：OpenCL バックエンドで残差加算と RMS ノルムを1カーネルに融合（#30184）",
+        "llama.cpp b13557：OpenCL で Gated DeltaNet のチャンク単位プリフィルと再帰キャッシュ直接読み書きに対応（#30183）",
+        "llama.cpp b13552：Hexagon バックエンドが ggml ツールチェーン・マニフェストに対応（#34965）"
+      ],
+      "headlines_en": [
+        "llama.cpp b13554: OpenCL backend fuses the residual add into RMS norm (#30184)",
+        "llama.cpp b13557: OpenCL adds chunked Gated DeltaNet prefill and direct recurrent-cache access (#30183)",
+        "llama.cpp b13552: Hexagon backend adopts the ggml toolchain manifest (#34965)"
+      ]
+    },
     {
       "date": "2026-12-21",
       "count": 2,

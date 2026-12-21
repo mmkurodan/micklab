@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-22",
+  "items": [
+    {
+      "title": "llama.cpp b13554：OpenCL バックエンドで残差加算と RMS ノルムを1カーネルに融合（#30184）",
+      "title_en": "llama.cpp b13554: OpenCL backend fuses the residual add into RMS norm (#30184)",
+      "summary_ja": "Transformer ブロックの事前正規化で別々に実行されていた「残差の加算」と「RMS ノルム×重み」を、OpenCL バックエンドで1つのカーネルにまとめた。層ごとのディスパッチが2回減り、作者の報告では Adreno 840 でのデコードが Qwen3-30B-A3B で約10%、Qwen3.5-0.8B で約8%速くなった。環境変数 GGML_OPENCL_FUSE_ADD_RMS=0 で無効化できる。12月20日のビルド。",
+      "summary_en": "In the OpenCL backend, the residual add and the RMS norm times weight in a transformer block's pre-norm, which used to run as separate dispatches, are now computed by one kernel. That removes two dispatches per layer; the author reports decode speedups of about 10% on Qwen3-30B-A3B and 8% on Qwen3.5-0.8B on an Adreno 840. It can be turned off with GGML_OPENCL_FUSE_ADD_RMS=0. Built on Dec 20.",
+      "tags": ["llama.cpp", "OpenCL", "Adreno", "Android", "高速化"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13554"
+    },
+    {
+      "title": "llama.cpp b13557：OpenCL で Gated DeltaNet のチャンク単位プリフィルと再帰キャッシュ直接読み書きに対応（#30183）",
+      "title_en": "llama.cpp b13557: OpenCL adds chunked Gated DeltaNet prefill and direct recurrent-cache access (#30183)",
+      "summary_ja": "OpenCL バックエンドで、Gated DeltaNet のプリフィルをチャンク単位で処理するようにし、mamba2 の ssm_scan の行処理もまとめた。さらに Gated DeltaNet の状態を再帰キャッシュから直接読み込み、スナップショットを直接書き込むようにして、余分なコピーを省いている。12月20日のビルド。",
+      "summary_en": "The OpenCL backend now processes Gated DeltaNet prefill chunk by chunk and folds the mamba2 ssm_scan row work. Gated DeltaNet also reads its input state from, and writes state snapshots straight into, the recurrent cache, avoiding extra copies. Built on Dec 20.",
+      "tags": ["llama.cpp", "OpenCL", "Gated DeltaNet", "Mamba2"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13557"
+    },
+    {
+      "title": "llama.cpp b13552：Hexagon バックエンドが ggml ツールチェーン・マニフェストに対応（#34965）",
+      "title_en": "llama.cpp b13552: Hexagon backend adopts the ggml toolchain manifest (#34965)",
+      "summary_ja": "Snapdragon の Hexagon バックエンドのビルドで ggml のツールチェーン・マニフェストを使うようにし、Hexagon SDK と Android ビルド用コンテナの選択、メタデータ検出、コンパイラ検証をセットアップ用ツール・ビルドスクリプト・CMake 直接ビルドで共通化した。OpenCL だけのビルドが Hexagon に依存してしまう問題も修正し、SDK なしのスタブビルドは引き続き可能。12月20日のビルド。",
+      "summary_en": "The Snapdragon Hexagon backend build now uses the ggml toolchain manifest, sharing Hexagon SDK and Android container selection, metadata discovery and compiler validation across setup tools, build scripts and direct CMake builds. It also fixes OpenCL-only builds depending on Hexagon, and SDK-free stub builds still work. Built on Dec 20.",
+      "tags": ["llama.cpp", "Hexagon", "Snapdragon", "Android", "ビルド"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13552"
+    }
+  ]
+}
