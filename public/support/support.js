@@ -272,12 +272,28 @@ function fillSelectors() {
   for (const [k, v] of Object.entries(T.types)) types.append(new Option(v, k));
   const apps = $("new-app");
   for (const [k, v] of Object.entries(APPS)) apps.append(new Option(v, k));
-  // Deep link from an app, e.g. support.html?type=report&app=llama (the Web UI's report link).
-  const q = new URLSearchParams(location.search);
-  if (q.get("type") && T.types[q.get("type")]) types.value = q.get("type");
-  if (q.get("app") && APPS[q.get("app")]) apps.value = q.get("app");
-  if (q.get("appVersion")) $("new-form").elements.namedItem("appVersion")?.setAttribute("value", q.get("appVersion").slice(0, 60));
+  prefillFromQuery();
 }
+
+// Deep link from an app: support.html?type=report&app=llama&title=..&body=..&appVersion=..&device=..
+// (the LLM app's Report buttons). Only fills the new-thread form; nothing is sent until the user does.
+function prefillFromQuery() {
+  const q = new URLSearchParams(location.search);
+  if (![...q.keys()].length) return;
+  const f = $("new-form");
+  const set = (name, max) => {
+    const v = q.get(name);
+    if (v) f.elements.namedItem(name).value = v.slice(0, max);
+  };
+  if (q.get("type") && T.types[q.get("type")]) $("new-type").value = q.get("type");
+  if (q.get("app") && APPS[q.get("app")]) $("new-app").value = q.get("app");
+  set("title", 100);
+  set("body", 4000);
+  set("appVersion", 60);
+  set("device", 100);
+  scrollToForm = Boolean(q.get("title") || q.get("body"));
+}
+let scrollToForm = false;
 
 fillSelectors();
 $("new-form").addEventListener("submit", createThread);
@@ -293,4 +309,8 @@ onAuthStateChanged(auth, async (user) => {
   renderAccount(user);
   $("board").hidden = false;
   route();
+  if (scrollToForm) {
+    scrollToForm = false;
+    setTimeout(() => $("new-form").scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+  }
 });
