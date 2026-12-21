@@ -41,7 +41,7 @@ const T = {
     denied: "送信できませんでした。前回の送信から 30 秒以上空けて、入力内容（文字数）を確認してから再度お試しください。",
     failed: "送信に失敗しました: ",
     status: { open: "受付", in_progress: "対応中", resolved: "解決", closed: "終了" },
-    types: { bug: "不具合", request: "要望", question: "質問", report: "違反報告（AI 生成コンテンツ等）", other: "その他" }
+    types: { bug: "不具合", request: "要望", question: "質問", report: "不適切なコンテンツ（AI の応答など）", other: "その他" }
   },
   en: {
     loading: "Loading…",
@@ -70,7 +70,7 @@ const T = {
     denied: "Could not send. Please wait at least 30 seconds after your previous post and check the length of your input, then try again.",
     failed: "Sending failed: ",
     status: { open: "Received", in_progress: "In progress", resolved: "Resolved", closed: "Closed" },
-    types: { bug: "Bug", request: "Request", question: "Question", report: "Content report (AI-generated content, etc.)", other: "Other" }
+    types: { bug: "Bug", request: "Request", question: "Question", report: "Inappropriate content (AI responses, etc.)", other: "Other" }
   }
 }[LANG];
 
