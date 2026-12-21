@@ -12,7 +12,7 @@ import {
 import { firebaseConfig, APP_CHECK_SITE_KEY, ADMIN_UID, APPS } from "./config.js";
 
 const STATUS = { open: "受付", in_progress: "対応中", resolved: "解決", closed: "終了" };
-const TYPES = { bug: "不具合", request: "要望", question: "質問", other: "その他" };
+const TYPES = { bug: "不具合", request: "要望", question: "質問", report: "違反報告", other: "その他" };
 
 const app = initializeApp(firebaseConfig);
 if (APP_CHECK_SITE_KEY) {

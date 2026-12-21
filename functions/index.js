@@ -19,8 +19,8 @@ const ADMIN_EMAIL = defineString("ADMIN_EMAIL", { description: "Address that rec
 const SITE_URL = defineString("SITE_URL", { default: "https://micklab.web.app" });
 
 const TYPES = {
-  ja: { bug: "不具合", request: "要望", question: "質問", other: "その他" },
-  en: { bug: "Bug", request: "Request", question: "Question", other: "Other" }
+  ja: { bug: "不具合", request: "要望", question: "質問", report: "違反報告", other: "その他" },
+  en: { bug: "Bug", request: "Request", question: "Question", report: "Content report", other: "Other" }
 };
 
 const clip = (s, n) => (s.length > n ? s.slice(0, n) + "…" : s);

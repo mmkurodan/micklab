@@ -61,7 +61,7 @@ service cloud.firestore {
              ['uid', 'type', 'app', 'title', 'appVersion', 'device', 'status',
               'createdAt', 'updatedAt', 'lastBy', 'lang'])
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.type in ['bug', 'request', 'question', 'other']
+        && request.resource.data.type in ['bug', 'request', 'question', 'report', 'other']
         && shortString(request.resource.data.app, 40)
         && shortString(request.resource.data.title, 100)
         && request.resource.data.title.size() > 0
