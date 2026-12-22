@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "days": [
+    {
+      "date": "2026-12-23",
+      "count": 2,
+      "headlines": [
+        "llama.cpp b13579：Vulkan バックエンドの BF16 行列積の不具合を修正（#35244）",
+        "llama.cpp b13602：融合演算の判定で CPU 層に ACCEL デバイスも受け付けるよう変更"
+      ],
+      "headlines_en": [
+        "llama.cpp b13579: Vulkan backend fixes BF16 matmul regressions (#35244)",
+        "llama.cpp b13602: fused-op probe now accepts ACCEL devices for CPU layers"
+      ]
+    },
     {
       "date": "2026-12-22",
       "count": 3,

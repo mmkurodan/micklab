@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-23",
+  "items": [
+    {
+      "title": "llama.cpp b13579：Vulkan バックエンドの BF16 行列積の不具合を修正（#35244）",
+      "title_en": "llama.cpp b13579: Vulkan backend fixes BF16 matmul regressions (#35244)",
+      "summary_ja": "12/21 公開のビルド。Vulkan で BF16 の行列積に関する CI の失敗（回帰）を修正しました。融合した MoE 処理の中間値と出力を F32 に限定し、F16/BF16 の行列積でバッチの境界条件（アラインメント）を確認するようにしています。Vulkan で BF16 モデルを動かす環境に関係します。",
+      "summary_en": "Build published Dec 21. Fixes CI regressions in BF16 matrix multiplication on the Vulkan backend. Fused MoE chains are now restricted to F32 intermediates and output, and batch alignment is checked for F16/BF16 matmul. Relevant when running BF16 models via Vulkan.",
+      "tags": ["llama.cpp", "Vulkan", "BF16", "バグ修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13579"
+    },
+    {
+      "title": "llama.cpp b13602：融合演算の判定で CPU 層に ACCEL デバイスも受け付けるよう変更",
+      "title_en": "llama.cpp b13602: fused-op probe now accepts ACCEL devices for CPU layers",
+      "summary_ja": "12/22 公開のビルド。CPU に割り当てた層について、演算融合が使えるかを確かめる処理が ACCEL 種別のデバイスも対象として扱うようになりました。",
+      "summary_en": "Build published Dec 22. The probe that checks whether fused ops can be used for layers assigned to the CPU now also accepts ACCEL-type devices.",
+      "tags": ["llama.cpp", "CPU", "ACCEL"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13602"
+    }
+  ]
+}
