@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "days": [
+    {
+      "date": "2026-12-24",
+      "count": 3,
+      "headlines": [
+        "llama.cpp b13644：Vulkan で Adreno 840 が長いプロンプト処理中に落ちる問題に対処（#35596）",
+        "llama.cpp b13645：Vulkan の MoE 行列積が Adreno で CPU に逃げる問題を修正、速度も向上（#35601）",
+        "Stockmark の日本語文書向け OCR モデル「Stockmark-OCR」（0.8B）の GGUF を prithivMLmods が公開"
+      ],
+      "headlines_en": [
+        "llama.cpp b13644: Vulkan avoids device-lost crashes on Adreno 840 with longer prompts (#35596)",
+        "llama.cpp b13645: Vulkan MoE matmuls on Adreno no longer fall back to CPU, with large speedups (#35601)",
+        "prithivMLmods publishes GGUF builds of Stockmark-OCR, a 0.8B OCR model for Japanese documents"
+      ]
+    },
     {
       "date": "2026-12-23",
       "count": 2,

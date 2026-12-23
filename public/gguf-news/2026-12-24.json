@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-24",
+  "items": [
+    {
+      "title": "llama.cpp b13644：Vulkan で Adreno 840 が長いプロンプト処理中に落ちる問題に対処（#35596）",
+      "title_en": "llama.cpp b13644: Vulkan avoids device-lost crashes on Adreno 840 with longer prompts (#35596)",
+      "summary_ja": "12/23 公開のビルド。Qualcomm GPU 向けの Vulkan 処理で、1回に送る作業量を抑えてより頻繁にコマンドを送信するよう変更し、GPU のタイムアウトに収まるようにしました。128 トークン以上のプロンプトで Adreno 840 が device lost で落ちる問題や、Snapdragon X1 で止まる問題への対処です。Android の Vulkan 推論に直接関係します。",
+      "summary_en": "Build published Dec 23. On Qualcomm GPUs, the Vulkan backend now caps the work per submission and submits more often so a prompt-processing graph stays under the GPU timeout. This addresses device-lost crashes on Adreno 840 and hangs on Snapdragon X1 with prompts of 128+ tokens. Directly relevant to Vulkan inference on Android.",
+      "tags": ["llama.cpp", "Vulkan", "Adreno", "Android", "バグ修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13644"
+    },
+    {
+      "title": "llama.cpp b13645：Vulkan の MoE 行列積が Adreno で CPU に逃げる問題を修正、速度も向上（#35601）",
+      "title_en": "llama.cpp b13645: Vulkan MoE matmuls on Adreno no longer fall back to CPU, with large speedups (#35601)",
+      "summary_ja": "12/23 公開のビルド。Adreno で協調行列（cooperative matrix）を有効にした場合、MoE のエキスパート行列積（mul_mat_id）が共有メモリ 32KB の上限を超えて CPU 処理に切り替わっていた問題を、通常の行列積と同じ小さなタイルを使うことで解消しました。報告では Adreno 850 上の granite-3b MoE でプロンプト処理が約3倍、生成が約2.7倍に速くなっています。",
+      "summary_en": "Build published Dec 23. With cooperative matrix enabled on Adreno, MoE expert matmuls (mul_mat_id) exceeded the 32 KB shared-memory limit and fell back to the CPU; they now use the same one-warp tile as the dense path. The reported results for a granite-3b MoE model on Adreno 850 show roughly 3x faster prompt processing and about 2.7x faster generation.",
+      "tags": ["llama.cpp", "Vulkan", "Adreno", "MoE", "高速化"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13645"
+    },
+    {
+      "title": "Stockmark の日本語文書向け OCR モデル「Stockmark-OCR」（0.8B）の GGUF を prithivMLmods が公開",
+      "title_en": "prithivMLmods publishes GGUF builds of Stockmark-OCR, a 0.8B OCR model for Japanese documents",
+      "summary_ja": "ストックマークが公開した、日本語の複雑な文書画像を読み取り、各ブロックの種類・位置・テキスト・読み順を JSON で出力する OCR モデルです。Qwen3.5-0.8B-Base がベースで、縦書き・段組み・表・数式・手書きなどに対応するとしています（ライセンスは Apache 2.0）。prithivMLmods の GGUF 版は Q4_K_M から Q8_0、BF16 まで揃い、画像入力用の mmproj ファイルも含まれます。",
+      "summary_en": "Stockmark's OCR model reads complex Japanese document images and outputs each block's type, position, text and reading order as JSON. It is based on Qwen3.5-0.8B-Base and is described as handling vertical text, multi-column layouts, tables, formulas and handwriting (Apache 2.0). The prithivMLmods GGUF repo offers quants from Q4_K_M through Q8_0 and BF16, plus mmproj files for image input.",
+      "tags": ["0.8B", "OCR", "日本語", "Vision", "Q4_K_M", "Q8_0"],
+      "url": "https://huggingface.co/prithivMLmods/Stockmark-OCR-GGUF"
+    }
+  ]
+}
