@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "days": [
+    {
+      "date": "2026-12-25",
+      "count": 3,
+      "headlines": [
+        "NVIDIA のループ型 4B モデル「Nemotron-Labs-Dory2.0-4B」公開、公式 GGUF あり（llama.cpp は PR #32766 のフォーク版が必要）",
+        "llama.cpp b13696：Qualcomm の Android Vulkan ドライバで大きなヘッド次元の attention を4行に制限（#34727）",
+        "llama.cpp b13677：古い Android ドライバで OpenCL バックエンドが起動できない問題を修正（#35515）"
+      ],
+      "headlines_en": [
+        "NVIDIA releases Nemotron-Labs-Dory2.0-4B, a looped 4B model with an official GGUF (llama.cpp needs the PR #32766 fork for now)",
+        "llama.cpp b13696: Vulkan caps large-head scalar attention at four rows on Qualcomm's Android driver (#34727)",
+        "llama.cpp b13677: fixes OpenCL backend startup on older Android drivers (#35515)"
+      ]
+    },
     {
       "date": "2026-12-24",
       "count": 3,
