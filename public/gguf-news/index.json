@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "days": [
+    {
+      "date": "2026-12-26",
+      "count": 3,
+      "headlines": [
+        "SenseNova、4B級の判定特化マルチモーダルモデル「SenseNova-Decision-4B」の公式 GGUF を公開",
+        "llama.cpp b13704：ARM NEON の q4_K×q8_K（i8mm）カーネルを FMA 命令に統一、結果がコンパイラに依存しなくなる（#33543）",
+        "llama.cpp b13706：OpenCL バックエンドに CONV_3D 用カーネルを追加（#32269）"
+      ],
+      "headlines_en": [
+        "SenseNova publishes an official GGUF of SenseNova-Decision-4B, a 4B-class multimodal decision model",
+        "llama.cpp b13704: ARM NEON q4_K x q8_K i8mm kernel now uses explicit FMA, making results compiler-independent (#33543)",
+        "llama.cpp b13706: OpenCL backend gains a CONV_3D kernel (#32269)"
+      ]
+    },
     {
       "date": "2026-12-25",
       "count": 3,

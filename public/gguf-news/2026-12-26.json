@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-26",
+  "items": [
+    {
+      "title": "SenseNova、4B級の判定特化マルチモーダルモデル「SenseNova-Decision-4B」の公式 GGUF を公開",
+      "title_en": "SenseNova publishes an official GGUF of SenseNova-Decision-4B, a 4B-class multimodal decision model",
+      "summary_ja": "Qwen3.5-4B をベースにした、選択式の分類・真偽の確率・順位付け・物体の位置（バウンディングボックス）・動画の時間区間などを JSON で返す判定用モデル（2026-12-23 公開）。テキスト・画像・動画を入力でき、コンテキストは最大256K。現在の GGUF は BF16 主体の単一ファイル（約9.1GB）で、Q8 / Q4 版は別リポジトリで順次公開予定とされている。推奨の実行環境は llama.cpp ベースの独自ランチャー（CUDA または Metal 前提）。モデルカードの表記はパラメータ数約4B（メタデータ上は5B）、ライセンスは Apache-2.0。",
+      "summary_en": "A decision model built on Qwen3.5-4B that returns JSON for multiple-choice classification, true/false probabilities, ordinal scoring, bounding boxes and video temporal grounding (released 2026-12-23). It takes text, images and video with up to 256K context. The current GGUF is a single mostly-BF16 file (about 9.1 GB); Q8 and Q4 variants are announced as separate repos. The recommended runtime is the authors' own llama.cpp-based launcher (CUDA or Metal). The card describes it as about 4B parameters (metadata says 5B); license Apache-2.0.",
+      "tags": ["4B", "BF16", "マルチモーダル", "SenseNova"],
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF"
+    },
+    {
+      "title": "llama.cpp b13704：ARM NEON の q4_K×q8_K（i8mm）カーネルを FMA 命令に統一、結果がコンパイラに依存しなくなる（#33543）",
+      "title_en": "llama.cpp b13704: ARM NEON q4_K x q8_K i8mm kernel now uses explicit FMA, making results compiler-independent (#33543)",
+      "summary_ja": "ARM 向け q4_K_q8_K の i8mm カーネルで、NEON の nrc==2 経路を明示的な積和（FMA）命令に変更。NEON と SVE の計算結果が一致し、GCC と Clang のどちらでビルドしても同じ結果になる。リリースノートでは Graviton3E / Graviton4 でプロンプト処理がわずかに速くなり、トークン生成速度は変わらないとしている。Q4_K 系を ARM（Android 含む）で使う場合に関係する変更。",
+      "summary_en": "In the ARM q4_K_q8_K i8mm kernel, the NEON nrc==2 path now uses explicit fused multiply-add instructions. NEON results now match the SVE path and no longer depend on whether GCC or Clang is used. The notes report small prompt-processing gains on Graviton3E/Graviton4 with unchanged token generation. Relevant to Q4_K models on ARM, including Android.",
+      "tags": ["llama.cpp", "ARM", "NEON", "Q4_K"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13704"
+    },
+    {
+      "title": "llama.cpp b13706：OpenCL バックエンドに CONV_3D 用カーネルを追加（#32269）",
+      "title_en": "llama.cpp b13706: OpenCL backend gains a CONV_3D kernel (#32269)",
+      "summary_ja": "OpenCL バックエンドに CONV_3D 演算の GMEM 版カーネルが追加された。これまで OpenCL で処理できなかった3次元畳み込みを GPU 側で実行できるようになる。OpenCL バックエンドは主に Adreno GPU（Snapdragon 搭載 Android 端末）向けに使われている。",
+      "summary_en": "The OpenCL backend adds a GMEM kernel for the CONV_3D op, so 3D convolutions can now run on the GPU through OpenCL. The OpenCL backend is mainly used for Adreno GPUs on Snapdragon Android devices.",
+      "tags": ["llama.cpp", "OpenCL", "Adreno", "Android"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13706"
+    }
+  ]
+}
