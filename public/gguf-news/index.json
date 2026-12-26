@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "days": [
+    {
+      "date": "2026-12-27",
+      "count": 2,
+      "headlines": [
+        "llama.cpp b13714：OpenCL バックエンドで Adreno GPU 向けに Qwen4 のプレフィルと小バッチ行列積を最適化（#35464）",
+        "llama.cpp b13713：Vulkan の flash_attn_cm1 シェーダーがビルドできない不具合を修正（#35710）"
+      ],
+      "headlines_en": [
+        "llama.cpp b13714: OpenCL backend optimizes Qwen4 prefill and narrow-batch matmuls on Adreno GPUs (#35464)",
+        "llama.cpp b13713: fixes a Vulkan build failure in the flash_attn_cm1 shader (#35710)"
+      ]
+    },
     {
       "date": "2026-12-26",
       "count": 3,

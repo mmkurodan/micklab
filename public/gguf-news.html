@@ -98,6 +98,13 @@
 
     <div id="days">
     <!-- GGUF-NEWS-STATIC:START -->
+    <section class="cat day" id="d-2026-12-27">
+      <div class="cat-head"><h2>2026-12-27</h2><span class="count">2 件</span></div>
+      <div class="apps news-list">
+        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">OpenCL</span> <span class="badge">Adreno</span> <span class="badge">Android</span> <span class="badge">Qwen4</span> <h3>llama.cpp b13714：OpenCL バックエンドで Adreno GPU 向けに Qwen4 のプレフィルと小バッチ行列積を最適化（#35464）</h3><p>OpenCL バックエンドで、Qwen4 系モデルのプロンプト処理（プレフィル）と、バッチ幅の小さい行列積を Adreno GPU 向けに最適化する変更が入った（2026-12-25 公開のビルド）。OpenCL バックエンドは Snapdragon 搭載 Android 端末の Adreno GPU で主に使われる。リリースノートに性能値の記載はない。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13714" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13714</a></p></div>
+        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Vulkan</span> <span class="badge">不具合修正</span> <h3>llama.cpp b13713：Vulkan の flash_attn_cm1 シェーダーがビルドできない不具合を修正（#35710）</h3><p>Vulkan バックエンドのフラッシュアテンション用シェーダー flash_attn_cm1.comp のコンパイルが失敗する問題（Issue #35680）を、bfloat16 の値を float に明示的にキャストすることで修正した（2026-12-25 公開のビルド）。Vulkan バックエンドを自前でビルドする場合に関係する。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13713" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13713</a></p></div>
+      </div>
+    </section>
     <section class="cat day" id="d-2026-12-26">
       <div class="cat-head"><h2>2026-12-26</h2><span class="count">3 件</span></div>
       <div class="apps news-list">
@@ -127,14 +134,6 @@
       <div class="apps news-list">
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Vulkan</span> <span class="badge">BF16</span> <span class="badge">バグ修正</span> <h3>llama.cpp b13579：Vulkan バックエンドの BF16 行列積の不具合を修正（#35244）</h3><p>12/21 公開のビルド。Vulkan で BF16 の行列積に関する CI の失敗（回帰）を修正しました。融合した MoE 処理の中間値と出力を F32 に限定し、F16/BF16 の行列積でバッチの境界条件（アラインメント）を確認するようにしています。Vulkan で BF16 モデルを動かす環境に関係します。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13579" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13579</a></p></div>
         <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">CPU</span> <span class="badge">ACCEL</span> <h3>llama.cpp b13602：融合演算の判定で CPU 層に ACCEL デバイスも受け付けるよう変更</h3><p>12/22 公開のビルド。CPU に割り当てた層について、演算融合が使えるかを確かめる処理が ACCEL 種別のデバイスも対象として扱うようになりました。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13602" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13602</a></p></div>
-      </div>
-    </section>
-    <section class="cat day" id="d-2026-12-22">
-      <div class="cat-head"><h2>2026-12-22</h2><span class="count">3 件</span></div>
-      <div class="apps news-list">
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">OpenCL</span> <span class="badge">Adreno</span> <span class="badge">Android</span> <span class="badge">高速化</span> <h3>llama.cpp b13554：OpenCL バックエンドで残差加算と RMS ノルムを1カーネルに融合（#30184）</h3><p>Transformer ブロックの事前正規化で別々に実行されていた「残差の加算」と「RMS ノルム×重み」を、OpenCL バックエンドで1つのカーネルにまとめた。層ごとのディスパッチが2回減り、作者の報告では Adreno 840 でのデコードが Qwen3-30B-A3B で約10%、Qwen3.5-0.8B で約8%速くなった。環境変数 GGML_OPENCL_FUSE_ADD_RMS=0 で無効化できる。12月20日のビルド。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13554" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13554</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">OpenCL</span> <span class="badge">Gated DeltaNet</span> <span class="badge">Mamba2</span> <h3>llama.cpp b13557：OpenCL で Gated DeltaNet のチャンク単位プリフィルと再帰キャッシュ直接読み書きに対応（#30183）</h3><p>OpenCL バックエンドで、Gated DeltaNet のプリフィルをチャンク単位で処理するようにし、mamba2 の ssm_scan の行処理もまとめた。さらに Gated DeltaNet の状態を再帰キャッシュから直接読み込み、スナップショットを直接書き込むようにして、余分なコピーを省いている。12月20日のビルド。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13557" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13557</a></p></div>
-        <div class="card news-item"><span class="badge">llama.cpp</span> <span class="badge">Hexagon</span> <span class="badge">Snapdragon</span> <span class="badge">Android</span> <span class="badge">ビルド</span> <h3>llama.cpp b13552：Hexagon バックエンドが ggml ツールチェーン・マニフェストに対応（#34965）</h3><p>Snapdragon の Hexagon バックエンドのビルドで ggml のツールチェーン・マニフェストを使うようにし、Hexagon SDK と Android ビルド用コンテナの選択、メタデータ検出、コンパイラ検証をセットアップ用ツール・ビルドスクリプト・CMake 直接ビルドで共通化した。OpenCL だけのビルドが Hexagon に依存してしまう問題も修正し、SDK なしのスタブビルドは引き続き可能。12月20日のビルド。</p><p class="news-src"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13552" target="_blank" rel="noopener">出典: https://github.com/ggml-org/llama.cpp/releases/tag/b13552</a></p></div>
       </div>
     </section>
     <!-- GGUF-NEWS-STATIC:END -->

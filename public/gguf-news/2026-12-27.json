@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-27",
+  "items": [
+    {
+      "title": "llama.cpp b13714：OpenCL バックエンドで Adreno GPU 向けに Qwen4 のプレフィルと小バッチ行列積を最適化（#35464）",
+      "title_en": "llama.cpp b13714: OpenCL backend optimizes Qwen4 prefill and narrow-batch matmuls on Adreno GPUs (#35464)",
+      "summary_ja": "OpenCL バックエンドで、Qwen4 系モデルのプロンプト処理（プレフィル）と、バッチ幅の小さい行列積を Adreno GPU 向けに最適化する変更が入った（2026-12-25 公開のビルド）。OpenCL バックエンドは Snapdragon 搭載 Android 端末の Adreno GPU で主に使われる。リリースノートに性能値の記載はない。",
+      "summary_en": "The OpenCL backend gains optimizations for Qwen4 prompt processing (prefill) and narrow-batch matrix multiplications on Adreno GPUs (build published 2026-12-25). The OpenCL backend is mainly used on Adreno GPUs in Snapdragon Android devices. The release notes give no performance figures.",
+      "tags": ["llama.cpp", "OpenCL", "Adreno", "Android", "Qwen4"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13714"
+    },
+    {
+      "title": "llama.cpp b13713：Vulkan の flash_attn_cm1 シェーダーがビルドできない不具合を修正（#35710）",
+      "title_en": "llama.cpp b13713: fixes a Vulkan build failure in the flash_attn_cm1 shader (#35710)",
+      "summary_ja": "Vulkan バックエンドのフラッシュアテンション用シェーダー flash_attn_cm1.comp のコンパイルが失敗する問題（Issue #35680）を、bfloat16 の値を float に明示的にキャストすることで修正した（2026-12-25 公開のビルド）。Vulkan バックエンドを自前でビルドする場合に関係する。",
+      "summary_en": "Fixes a compile failure in the Vulkan flash-attention shader flash_attn_cm1.comp (issue #35680) by explicitly casting bfloat16 values to float (build published 2026-12-25). Relevant when building the Vulkan backend yourself.",
+      "tags": ["llama.cpp", "Vulkan", "不具合修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13713"
+    }
+  ]
+}
