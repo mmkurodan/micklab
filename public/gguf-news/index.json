@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "days": [
+    {
+      "date": "2026-12-28",
+      "count": 3,
+      "headlines": [
+        "国立情報学研究所の日本語・英語 8B モデル「LLM-jp-4.2-8B-thinking」、公式 GGUF を同時公開",
+        "llama.cpp b13733：活性化を BF16 で計算するオプション --act-type bf16 を追加（#33975）",
+        "llama.cpp b13726：OpenCL の Conv3D_GMEM で clCreateBufferWithProperties を直接呼ばないよう修正（#35899）"
+      ],
+      "headlines_en": [
+        "NII's Japanese/English 8B model LLM-jp-4.2-8B-thinking ships with an official GGUF",
+        "llama.cpp b13733: opt-in BF16 activations via --act-type bf16 (#33975)",
+        "llama.cpp b13726: OpenCL Conv3D_GMEM no longer calls clCreateBufferWithProperties directly (#35899)"
+      ]
+    },
     {
       "date": "2026-12-27",
       "count": 2,

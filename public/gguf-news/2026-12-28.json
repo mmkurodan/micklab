@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-28",
+  "items": [
+    {
+      "title": "国立情報学研究所の日本語・英語 8B モデル「LLM-jp-4.2-8B-thinking」、公式 GGUF を同時公開",
+      "title_en": "NII's Japanese/English 8B model LLM-jp-4.2-8B-thinking ships with an official GGUF",
+      "summary_ja": "LLM-jp が日本語と英語向けの推論（thinking）モデル LLM-jp-4.2-8B-thinking を公開し、llm-jp 組織から公式の GGUF 版も出した。総パラメータ数は約8.59B の密モデルで、アーキテクチャは llama 系（32層、コンテキスト長 65,536 トークン）。事前・中間学習には 11.7T トークンを使用。GGUF リポジトリには Q4_K_M（約5.5GB）と BF16（約17.2GB）があり、llama.cpp の llama serve / llama cli で -hf 指定して直接読み込める。チャットテンプレートは OpenAI Harmony 形式互換。ライセンスは Apache-2.0。",
+      "summary_en": "LLM-jp released LLM-jp-4.2-8B-thinking, a Japanese/English reasoning model, together with an official GGUF under the llm-jp organization. It is a dense model of about 8.59B parameters with a llama-type architecture (32 layers, 65,536-token context), trained on 11.7T tokens across pre- and mid-training. The GGUF repo provides Q4_K_M (about 5.5 GB) and BF16 (about 17.2 GB), loadable directly with llama.cpp's llama serve / llama cli via -hf. The chat template is compatible with the OpenAI Harmony format. License: Apache-2.0.",
+      "tags": ["8B", "Q4_K_M", "BF16", "日本語", "LLM-jp"],
+      "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking-GGUF"
+    },
+    {
+      "title": "llama.cpp b13733：活性化を BF16 で計算するオプション --act-type bf16 を追加（#33975）",
+      "title_en": "llama.cpp b13733: opt-in BF16 activations via --act-type bf16 (#33975)",
+      "summary_ja": "中間の活性化を BF16 で保持・計算する動作を、共通オプション --act-type bf16（llama-bench では -at）で選べるようになった。対象は llama、qwen35、qwen35moe、qwen4exp などのモデル系統で、デバイスが BF16 に対応している場合に使われる。精度に敏感な部分（Gated DeltaNet、MTP ヘッド、一部のエキスパート和など）は F32 のまま残す。既定の動作は変わらない。",
+      "summary_en": "Intermediate activations can now be kept and computed in BF16 with the common option --act-type bf16 (-at in llama-bench). It applies to model families including llama, qwen35, qwen35moe and qwen4exp when the device supports BF16. Precision-sensitive parts such as the gated delta net, the MTP head and some expert sums stay in F32. Default behavior is unchanged.",
+      "tags": ["llama.cpp", "BF16", "新オプション"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13733"
+    },
+    {
+      "title": "llama.cpp b13726：OpenCL の Conv3D_GMEM で clCreateBufferWithProperties を直接呼ばないよう修正（#35899）",
+      "title_en": "llama.cpp b13726: OpenCL Conv3D_GMEM no longer calls clCreateBufferWithProperties directly (#35899)",
+      "summary_ja": "先日 OpenCL バックエンドに追加された CONV_3D 用 GMEM カーネルについて、OpenCL の clCreateBufferWithProperties 関数を直接呼び出していた箇所を改めた修正。OpenCL バックエンドは主に Snapdragon 搭載 Android 端末の Adreno GPU 向けに使われており、この演算を含むビルドに関係する。",
+      "summary_en": "A fix to the GMEM kernel for CONV_3D recently added to the OpenCL backend: it no longer calls the OpenCL function clCreateBufferWithProperties directly. The OpenCL backend is mainly used for Adreno GPUs on Snapdragon Android devices, so this affects builds that include the op.",
+      "tags": ["llama.cpp", "OpenCL", "Adreno", "Android"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13726"
+    }
+  ]
+}
