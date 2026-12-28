@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "days": [
+    {
+      "date": "2026-12-29",
+      "count": 1,
+      "headlines": [
+        "llama.cpp b13747：Jinja テンプレートの float フィルターが文字列を jinja2 と同じように解釈するよう修正（#35831）"
+      ],
+      "headlines_en": [
+        "llama.cpp b13747: Jinja float filter now parses strings the way jinja2 does (#35831)"
+      ]
+    },
     {
       "date": "2026-12-28",
       "count": 3,

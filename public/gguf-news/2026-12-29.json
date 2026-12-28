@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-29",
+  "items": [
+    {
+      "title": "llama.cpp b13747：Jinja テンプレートの float フィルターが文字列を jinja2 と同じように解釈するよう修正（#35831）",
+      "title_en": "llama.cpp b13747: Jinja float filter now parses strings the way jinja2 does (#35831)",
+      "summary_ja": "llama.cpp 内蔵の Jinja テンプレートエンジンで、float フィルターに文字列を渡したときの数値への変換処理を、本家 Python の jinja2 の挙動に合わせた修正。GGUF に埋め込まれたチャットテンプレートはこのエンジンで処理されるため、テンプレート内で float を使うモデルの出力整形に関係する。2026年12月28日公開のビルド。",
+      "summary_en": "A fix to llama.cpp's built-in Jinja template engine: converting strings to numbers with the float filter now follows the behavior of Python's jinja2. Chat templates embedded in GGUF files are rendered by this engine, so the change matters for models whose templates use float. Build published on December 28, 2026.",
+      "tags": ["llama.cpp", "Jinja", "チャットテンプレート", "不具合修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13747"
+    }
+  ]
+}
