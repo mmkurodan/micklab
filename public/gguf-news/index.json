@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "days": [
+    {
+      "date": "2026-12-30",
+      "count": 3,
+      "headlines": [
+        "llama.cpp b13774：Hexagon バックエンドの二項演算が転置（permute）されたテンソルに対応（#35758）",
+        "llama.cpp b13795：Microsoft の 1.58bit モデル「BitNet b1.58 2B4T」に対応（#36177）",
+        "llama.cpp b13792：OpenCL で Intel GPU の Flash Attention がコンテキスト 2048 以上で壊れる不具合を修正（#36129）"
+      ],
+      "headlines_en": [
+        "llama.cpp b13774: Hexagon backend binary ops now accept permuted tensors (#35758)",
+        "llama.cpp b13795: Support for Microsoft BitNet b1.58 2B4T (#36177)",
+        "llama.cpp b13792: OpenCL fix for Flash Attention on Intel GPUs at context 2048 or more (#36129)"
+      ]
+    },
     {
       "date": "2026-12-29",
       "count": 1,

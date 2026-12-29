@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-30",
+  "items": [
+    {
+      "title": "llama.cpp b13774：Hexagon バックエンドの二項演算が転置（permute）されたテンソルに対応（#35758）",
+      "title_en": "llama.cpp b13774: Hexagon backend binary ops now accept permuted tensors (#35758)",
+      "summary_ja": "Snapdragon の NPU 向け ggml-hexagon バックエンドで、加算・乗算などの二項演算が、行がメモリ上で連続していれば転置（permute）された入力・出力テンソルも扱えるようになった。これまでは CPU などにフォールバックしていたケースを NPU 側で処理できる。あわせて連続性判定の不具合を修正し、演算融合（fusion）では転置テンソルを対象外にした。OpenCL バックエンドの mul/sub/div も非連続入力で汎用カーネルを使うよう変更。コミットは 2026年12月28日（UTC）。",
+      "summary_en": "In the ggml-hexagon backend for Snapdragon NPUs, binary ops such as add and mul now handle permuted inputs and outputs as long as their rows are contiguous, so cases that previously fell back to another backend can stay on the NPU. The change also fixes a contiguity check and excludes permuted tensors from op fusion. The OpenCL backend's mul/sub/div now use the general kernel for non-contiguous inputs. Committed on December 28, 2026 (UTC).",
+      "tags": ["llama.cpp", "Hexagon", "Snapdragon NPU", "OpenCL", "Android"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13774"
+    },
+    {
+      "title": "llama.cpp b13795：Microsoft の 1.58bit モデル「BitNet b1.58 2B4T」に対応（#36177）",
+      "title_en": "llama.cpp b13795: Support for Microsoft BitNet b1.58 2B4T (#36177)",
+      "summary_ja": "Microsoft の約2B パラメータの三値（1.58bit）モデル BitNet b1.58 2B4T を llama.cpp で変換・実行できるようにする変更。変換スクリプトに Microsoft 版専用のクラスを追加し（GPT-2 形式の語彙、既に三値化済みのチェックポイントは再量子化しない）、活性化関数を GGUF に記録して、このモデルが使う ReLU² を推論側で選べるようにした。コミットは 2026年12月29日（UTC）。",
+      "summary_en": "This change lets llama.cpp convert and run Microsoft's roughly 2B-parameter ternary (1.58-bit) model BitNet b1.58 2B4T. The converter gains a dedicated class for Microsoft's checkpoint (GPT-2 style vocabulary, and no re-quantization of weights that are already ternary), and the activation function is now stored in the GGUF so inference can use the ReLU² this model needs. Committed on December 29, 2026 (UTC).",
+      "tags": ["llama.cpp", "新モデル対応", "BitNet", "2B", "1.58bit"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13795"
+    },
+    {
+      "title": "llama.cpp b13792：OpenCL で Intel GPU の Flash Attention がコンテキスト 2048 以上で壊れる不具合を修正（#36129）",
+      "title_en": "llama.cpp b13792: OpenCL fix for Flash Attention on Intel GPUs at context 2048 or more (#36129)",
+      "summary_ja": "OpenCL バックエンドの Flash Attention（f32/f16 カーネル）が、Intel GPU でコンテキスト長 2048 以上のときに正しく動かなかった問題を修正。変更はカーネルとホスト側コードの数行のみ。OpenCL バックエンドは Android の Adreno GPU でも使われるため、同バックエンドの更新として掲載。コミットは 2026年12月28日（UTC）。",
+      "summary_en": "Fixes Flash Attention in the OpenCL backend (the f32/f16 kernel) failing on Intel GPUs when the context is 2048 tokens or longer. The fix touches only a few lines in the kernel and host code. Listed because the same OpenCL backend is used for Adreno GPUs on Android. Committed on December 28, 2026 (UTC).",
+      "tags": ["llama.cpp", "OpenCL", "Flash Attention", "不具合修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13792"
+    }
+  ]
+}
