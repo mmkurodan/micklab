@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-31",
+  "items": [
+    {
+      "title": "llama.cpp b13833：文中の「</s>」で生成が止まる不具合を修正、制御トークンのときだけ終了扱いに（#36296）",
+      "title_en": "llama.cpp b13833: </s> now ends generation only when it is a control token (#36296)",
+      "summary_ja": "生成終了（EOG）トークンの判定が文字列「</s>」で一致させていたため、Gemma 3 が HTML の閉じタグ </s> を書いた時点で生成を止めてしまい、Qwen2.5 / Qwen3 ではプロンプト中のこのタグを1つの制御トークンとして読んでいた。トークン種別（制御トークンかどうか）で判定するよう改め、Gemma 4・PLaMo・Beam 向けの個別の例外処理は不要になったため削除された。コミットは 2026年12月30日（UTC）。",
+      "summary_en": "The end-of-generation check matched the token by its text \"</s>\", so Gemma 3 stopped generating whenever it wrote the HTML closing tag </s>, and Qwen2.5 / Qwen3 read that tag in a prompt as a single control token. The check now looks at the token type instead, which also made the separate exceptions for Gemma 4, PLaMo and Beam unnecessary, so they were removed. Committed on December 30, 2026 (UTC).",
+      "tags": ["llama.cpp", "不具合修正", "トークナイザー", "Gemma 3", "Qwen3"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13833"
+    },
+    {
+      "title": "llama.cpp b13810：Gemma 3n の画像エンコーダー（MobileNetV5）が直接方式の depthwise 畳み込みを使うように（#36115）",
+      "title_en": "llama.cpp b13810: Gemma 3n's MobileNetV5 vision encoder switches to direct depthwise convolution (#36115)",
+      "summary_ja": "マルチモーダル処理（mtmd）で Gemma 3n の画像エンコーダーに使われる MobileNetV5 の depthwise 畳み込みを、im2col と行列積で計算する ggml_conv_2d_dw から、直接計算する ggml_conv_2d_dw_direct に切り替えた。ggml のヘッダーでは後者は「速い場合があるが、全バックエンドで使えるわけではない」と説明されている。変更は1ファイル5か所。コミットは 2026年12月29日（UTC）。",
+      "summary_en": "In the multimodal tooling (mtmd), the depthwise convolutions in MobileNetV5, the vision encoder used by Gemma 3n, now call ggml_conv_2d_dw_direct instead of ggml_conv_2d_dw, which computes them through im2col and a matrix multiply. The ggml header describes the direct version as possibly faster but not available in every backend. Five call sites in one file were changed. Committed on December 29, 2026 (UTC).",
+      "tags": ["llama.cpp", "マルチモーダル", "Gemma 3n", "MobileNetV5"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13810"
+    },
+    {
+      "title": "llama.cpp b13833：Vulkan で subgroup サイズが 8 未満の GPU 向けに quantize_q8_1 を修正（#35980）",
+      "title_en": "llama.cpp b13833: Vulkan quantize_q8_1 fix for GPUs with a subgroup size below 8 (#35980)",
+      "summary_ja": "Vulkan バックエンドで活性化を Q8_1 に量子化するシェーダーのうち、8スレッド単位のクラスタで動く subgroup 版は、subgroup サイズが 8 以上のデバイスでだけ使うよう条件を追加した。それ以外のデバイスでは通常版のシェーダーを、8 以上に揃えたサイズで使う。変更は ggml-vulkan.cpp の数行のみ。コミットは 2026年12月30日（UTC）。",
+      "summary_en": "In the Vulkan backend, the subgroup variant of the shader that quantizes activations to Q8_1 works on clusters of 8 invocations, so it is now only used on devices whose subgroup size is at least 8. Other devices use the regular shader with a size of at least 8. The change is a few lines in ggml-vulkan.cpp. Committed on December 30, 2026 (UTC).",
+      "tags": ["llama.cpp", "Vulkan", "不具合修正"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13833"
+    }
+  ]
+}
