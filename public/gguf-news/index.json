@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "days": [
+    {
+      "date": "2027-01-01",
+      "count": 3,
+      "headlines": [
+        "llama.cpp v1.3.0 正式リリース（同梱 ggml は 1.4.0）",
+        "llama.cpp b13844：IBM の文書変換モデル Granite Docling V2（500M / 2B）の中核サポートを追加（#33607）",
+        "llama.cpp b13871：mtmd の画像読み込みで解像度の上限チェックを追加（#35120）"
+      ],
+      "headlines_en": [
+        "llama.cpp v1.3.0 released (bundled ggml moves to 1.4.0)",
+        "llama.cpp b13844: core support for IBM's Granite Docling V2 document conversion models (500M / 2B) (#33607)",
+        "llama.cpp b13871: mtmd helper now rejects images with oversized dimensions (#35120)"
+      ]
+    },
     {
       "date": "2026-12-31",
       "count": 3,

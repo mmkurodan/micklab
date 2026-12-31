@@ -1,0 +1,29 @@
+{
+  "date": "2027-01-01",
+  "items": [
+    {
+      "title": "llama.cpp v1.3.0 正式リリース（同梱 ggml は 1.4.0）",
+      "title_en": "llama.cpp v1.3.0 released (bundled ggml moves to 1.4.0)",
+      "summary_ja": "2026年12月31日（UTC）に v1.3.0 のタグが付いた（ビルド番号では b13865 と同じコミット）。v1.2.0（12月16日）以降の変更が含まれ、モデル対応では MiniCPM-o 5.5（テキストと画像）、Microsoft の BitNet b1.58 2B4T、GLM-5.4（テキスト）、Quark、K-EXAONE の MTP、Granite Docling V2 の画像処理の中核部分などが加わった。OpenCL では Adreno 向けの Qwen4 プレフィル最適化や古い Android ドライバで起動できない問題の修正、Vulkan では Qualcomm の Android ドライバ向けの調整や FP8 KV キャッシュ対応、Hexagon では二項演算の転置テンソル対応が入った。llama.h では BF16 活性化（--act-type bf16）、MoE キャッシュのディスク退避、疎な注意層の K/V をファイルに置くオプションなどが追加された。同時に ggml のバージョンは 1.4.0 に上がった。",
+      "summary_en": "The v1.3.0 tag was created on December 31, 2026 (UTC), on the same commit as build b13865. It collects the changes since v1.2.0 (December 16). New model support includes MiniCPM-o 5.5 (text and vision), Microsoft's BitNet b1.58 2B4T, GLM-5.4 (text), Quark, MTP for K-EXAONE, and the core vision path for Granite Docling V2. OpenCL gains Qwen4 prefill optimizations for Adreno and a fix for startup on older Android drivers; Vulkan adds tuning for Qualcomm's Android driver and FP8 KV cache support; Hexagon binary ops now accept permuted tensors. In llama.h, options were added for BF16 activations (--act-type bf16), a disk-backed MoE cache, and keeping the K/V of sparse attention layers in a mapped file. The bundled ggml version moves to 1.4.0 at the same time.",
+      "tags": ["llama.cpp", "正式版", "v1.3.0", "ggml 1.4.0", "Android", "OpenCL", "Vulkan", "Hexagon"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0"
+    },
+    {
+      "title": "llama.cpp b13844：IBM の文書変換モデル Granite Docling V2（500M / 2B）の中核サポートを追加（#33607）",
+      "title_en": "llama.cpp b13844: core support for IBM's Granite Docling V2 document conversion models (500M / 2B) (#33607)",
+      "summary_ja": "マルチモーダル処理（mtmd）と変換スクリプトに Granite Docling V2 の対応が入った。500M と 2B のチェックポイントを扱い、画像の振り分け器（density router）がまだ無いため、全ページを参照実装の既定と同じ「coarse」経路で処理する。500M ではタイルあたり 64 トークン、2B は 2×2 のシャッフルを維持する。fine 経路や MTP 用のテンソルは変換時に保持されるので、後続の PR で再変換は不要になる見込みと説明されている。PR の題名どおり「part 1」の位置づけ。コミットは 2026年12月30日。",
+      "summary_en": "The multimodal tooling (mtmd) and the converter now support Granite Docling V2. The 500M and 2B checkpoints are handled, and since there is no density router yet, every page goes through the coarse connector route, which is also the reference processor's default. The 500M model uses 64 tokens per tile, while 2B keeps its 2x2 shuffle. The converter still writes the fine-route and MTP tensors, so the PR says a later router change should not need reconversion. As the title says, this is part 1. Committed on December 30, 2026.",
+      "tags": ["llama.cpp", "新モデル対応", "マルチモーダル", "Granite Docling V2", "500M", "2B"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13844"
+    },
+    {
+      "title": "llama.cpp b13871：mtmd の画像読み込みで解像度の上限チェックを追加（#35120）",
+      "title_en": "llama.cpp b13871: mtmd helper now rejects images with oversized dimensions (#35120)",
+      "summary_ja": "マルチモーダル用ヘルパー（mtmd-helper.cpp）で画像をデコードする際、幅・高さが0以下や INT32 を超える場合、または総画素数が 64M（64×1024×1024）画素を超える場合に読み込みを失敗させるようになった。デコード前にヘッダーから得たサイズと、デコード後のサイズの両方を確認する。ユーザーが選んだ画像をそのまま渡すアプリで、極端に大きな画像によるメモリ確保の暴走を防ぐ変更。コミットは 2026年12月31日（UTC）。",
+      "summary_en": "When the multimodal helper (mtmd-helper.cpp) decodes an image, it now fails if the width or height is zero, negative or above INT32_MAX, or if the total exceeds 64M (64x1024x1024) pixels. The size is checked both from the header before decoding and after decoding. This guards apps that pass user-chosen images straight through against runaway allocations from huge images. Committed on December 31, 2026 (UTC).",
+      "tags": ["llama.cpp", "マルチモーダル", "不具合修正", "安全性"],
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13871"
+    }
+  ]
+}
